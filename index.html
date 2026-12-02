@@ -228,10 +228,13 @@
           var ogUrl = document.querySelector('meta[property="og:url"]');
           if (ogUrl) ogUrl.setAttribute('content', canonicalUrl);
 
-          var link = document.createElement('link');
-          link.setAttribute('rel', 'canonical');
+          var link = document.querySelector('link[rel="canonical"]');
+          if (!link) {
+            link = document.createElement('link');
+            link.setAttribute('rel', 'canonical');
+            document.head.appendChild(link);
+          }
           link.setAttribute('href', canonicalUrl);
-          document.head.appendChild(link);
         } catch (e) {}
       })();
     </script>

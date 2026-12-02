@@ -11,7 +11,104 @@ export const EducationalFaq: React.FC<EducationalFaqProps> = ({ currentLang = LA
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const copy = getLocaleCopy(currentLang.code, currentLang.nativeName, currentLang.slogan);
 
-  const faqs = [
+  const localizedFaqs: Record<string, Array<{ q: string; a: string }>> = {
+    fr: [
+      {
+        q: 'Le simulateur gratuit Hashforge Lab est-il 100 % sûr pour mon téléphone et mon ordinateur ?',
+        a: 'Oui, absolument. Hashforge Lab est une simulation éducative dans le navigateur. Contrairement aux vrais logiciels de minage Proof-of-Work qui poussent votre carte graphique et votre processeur à 100 %, Hashforge Lab utilise un rendu JavaScript léger à 0 Watt sans surchauffe ni usure matérielle.'
+      },
+      {
+        q: 'Dois-je connecter un portefeuille crypto ou effectuer un investissement ?',
+        a: 'Non. Aucun portefeuille crypto, clé privée, inscription, KYC ou carte bancaire n’est requis. Vous pouvez démarrer la simulation immédiatement et gratuitement dans votre navigateur.'
+      },
+      {
+        q: 'Quelles cryptomonnaies puis-je simuler sur Hashforge Lab ?',
+        a: 'Vous pouvez simuler le minage de Bitcoin (BTC SHA-256), Ethereum (ETH Ethash), Solana (SOL), Dogecoin (DOGE Scrypt), Kaspa (KAS kHeavyHash), Toncoin (TON), Monero (XMR RandomX) et Litecoin (LTC).'
+      },
+      {
+        q: 'Comment fonctionnent les signaux crypto 1 minute (hausse / baisse) ?',
+        a: 'Le moniteur 1 minute analyse la profondeur du carnet d’ordres, l’indice RSI (14), les croisements EMA et la volatilité micro-tick sur les 20 cryptomonnaies les plus liquides toutes les 60 secondes à titre éducatif.'
+      },
+      {
+        q: 'Pourquoi Hashforge Lab prend-il en charge 42 langues ?',
+        a: 'La technologie blockchain est mondiale. Hashforge Lab propose des interfaces localisées en 42 langues en Europe, en Asie, en Amérique, au Moyen-Orient et en Afrique pour démocratiser l’apprentissage du Proof-of-Work.'
+      }
+    ],
+    pt: [
+      {
+        q: 'O Simulador Gratuito Hashforge Lab é 100% seguro para meu celular e computador?',
+        a: 'Sim, totalmente seguro. O Hashforge Lab é uma simulação educativa executada no navegador. Diferente da mineração real que sobrecarrega CPU e GPU e aumenta a conta de luz, a simulação usa JavaScript leve com 0 Watt de desgaste de hardware.'
+      },
+      {
+        q: 'Preciso conectar uma carteira cripto ou investir dinheiro?',
+        a: 'Não! Nenhuma carteira de criptomoedas, chave privada, cadastro ou cartão de crédito é necessário. Você pode iniciar a simulação imediatamente e 100% grátis.'
+      },
+      {
+        q: 'Quais criptomoedas posso simular na plataforma?',
+        a: 'Você pode simular Bitcoin (BTC SHA-256), Ethereum (ETH Ethash), Solana (SOL), Dogecoin (DOGE Scrypt), Kaspa (KAS kHeavyHash), Toncoin (TON), Monero (XMR RandomX) e Litecoin (LTC).'
+      },
+      {
+        q: 'Como funcionam as previsões cripto de 1 minuto de alta e queda?',
+        a: 'O motor de momentum de 1 minuto avalia profundidade do livro de ofertas, RSI(14), cruzamentos de EMA e volatilidade em tempo real nas 20 principais criptomoedas a cada 60 segundos para fins educativos.'
+      },
+      {
+        q: 'Por que o Hashforge Lab oferece suporte a 42 idiomas?',
+        a: 'A educação em blockchain deve ser acessível globalmente. Por isso oferecemos suporte localizado para Brasil, Portugal e mais de 180 países.'
+      }
+    ],
+    zh: [
+      {
+        q: 'Hashforge Lab 免费挖矿模拟器对我的手机和电脑 100% 安全吗？',
+        a: '完全安全。Hashforge Lab 是一款纯浏览器端区块链教学模拟器。与消耗高电量并让显卡/CPU 满载发热的真实挖矿不同，本平台仅使用轻量级网页渲染，额外功耗为 0 瓦，不会损伤任何硬件。'
+      },
+      {
+        q: '需要连接加密货币钱包或投入资金吗？',
+        a: '不需要。无需连接钱包、无需私钥、无需注册账号或任何充值投资，打开浏览器即可免费开始模拟体验。'
+      },
+      {
+        q: '可以在平台上模拟哪些主流加密货币？',
+        a: '支持模拟比特币 (BTC SHA-256)、以太坊 (ETH Ethash)、Solana (SOL)、狗狗币 (DOGE Scrypt)、Kaspa (KAS kHeavyHash)、Toncoin (TON)、门罗币 (XMR RandomX) 及莱特币 (LTC)。'
+      },
+      {
+        q: '1 分钟加密货币涨跌信号是如何计算的？',
+        a: '系统每 60 秒对全球流动性前 20 的加密币种进行算法动量评估，结合订单簿买卖深度、RSI(14) 指标与 EMA 均线交叉生成教学参考信号。'
+      },
+      {
+        q: '为什么 Hashforge Lab 支持 42 种全球语言？',
+        a: '区块链与工作量证明是全球性的分布式技术，我们为 180 多个国家与地区的用户提供原生语言学习环境。'
+      }
+    ],
+    es: [
+      {
+        q: '¿Es Hashforge Lab 100% seguro para mi teléfono y computadora?',
+        a: 'Sí, totalmente seguro. Es un simulador educativo en el navegador con 0% de carga de CPU/GPU y 0 facturas de electricidad.'
+      },
+      {
+        q: '¿Necesito conectar una billetera cripto o invertir dinero?',
+        a: 'No. Nunca se requiere billetera, clave privada, registro ni inversión de dinero.'
+      },
+      {
+        q: '¿Qué criptomonedas puedo simular en Hashforge Lab?',
+        a: 'Bitcoin (BTC SHA-256), Ethereum (ETH), Solana (SOL), Dogecoin (DOGE), Kaspa (KAS), Toncoin (TON), Monero (XMR) y Litecoin (LTC).'
+      }
+    ],
+    hi: [
+      {
+        q: 'क्या Hashforge Lab फ्री माइनिंग सिम्युलेटर मेरे फोन और कंप्यूटर के लिए 100% सुरक्षित है?',
+        a: 'हाँ, बिल्कुल सुरक्षित है। यह एक एजुकेशनल ब्राउज़र सिम्युलेटर है जो आपके CPU/GPU पर 0% लोड डालता है और कोई बिजली खर्च नहीं करता।'
+      },
+      {
+        q: 'क्या मुझे क्रिप्टो वॉलेट जोड़ने या पैसे लगाने की ज़रूरत है?',
+        a: 'नहीं! किसी वॉलेट, प्राइवेट की, रजिस्ट्रेशन या पैसे की कोई ज़रूरत नहीं है। आप तुरंत मुफ्त में सीख सकते हैं।'
+      },
+      {
+        q: 'मैं यहाँ कौन-सी क्रिप्टोकरेंसी की माइनिंग सिम्युलेट कर सकता हूँ?',
+        a: 'Bitcoin (BTC SHA-256), Ethereum (ETH), Solana (SOL), Dogecoin (DOGE), Kaspa (KAS), Toncoin (TON), Monero (XMR) और Litecoin (LTC)।'
+      }
+    ]
+  };
+
+  const defaultFaqs = [
     {
       q: 'Is Hashforge Lab Free Mining 100% safe for my phone & computer?',
       a: 'Yes, absolutely. Hashforge Lab is an educational browser simulation. Unlike real proof-of-work crypto miners that push your graphics card and CPU to 100% and generate high heat and electric bills, Hashforge Lab uses lightweight JavaScript rendering. It consumes virtually 0% excess energy and never damages your hardware.'
@@ -49,6 +146,8 @@ export const EducationalFaq: React.FC<EducationalFaqProps> = ({ currentLang = LA
       a: 'No. In all cryptocurrency and financial markets, 1-minute micro-trends carry natural volatility and no prediction can ever be 100% guaranteed. The signals provided on Hashforge Lab are algorithmic technical momentum indicators designed for educational simulation, pattern recognition, and orderbook research.'
     }
   ];
+
+  const faqs = localizedFaqs[currentLang.code] ?? defaultFaqs;
 
   return (
     <section 
