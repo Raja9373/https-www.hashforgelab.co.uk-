@@ -11,6 +11,7 @@ interface NavbarProps {
   onOpenAuditModal: () => void;
   soundEnabled: boolean;
   onToggleSound: () => void;
+  onNavigatePath?: (path: string) => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -21,7 +22,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenShareModal,
   onOpenAuditModal,
   soundEnabled,
-  onToggleSound
+  onToggleSound,
+  onNavigatePath
 }) => {
   const [langDropdownOpen, setLangDropdownOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -32,24 +34,35 @@ export const Navbar: React.FC<NavbarProps> = ({
     l.code.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    if (onNavigatePath) {
+      e.preventDefault();
+      onNavigatePath(path);
+    }
+  };
+
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-[#060a14]/90 backdrop-blur-md border-b border-[#00ff88]/20 transition-all duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
         
         {/* Brand Logo */}
         <div className="flex items-center gap-3">
-          <a href="/" className="flex items-center gap-2 group text-decoration-none">
+          <a
+            href="/"
+            onClick={(e) => handleLinkClick(e, '/')}
+            className="flex items-center gap-2 group text-decoration-none"
+          >
             <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#00ff88] via-[#00d4ff] to-[#8a2be2] p-[1.5px] shadow-[0_0_15px_rgba(0,255,136,0.4)] group-hover:shadow-[0_0_25px_rgba(0,255,136,0.7)] transition-all duration-300">
               <div className="w-full h-full bg-[#060a14] rounded-[10px] flex items-center justify-center">
-                <Zap className="w-5 h-5 text-[#00ff88] animate-pulse" />
+                <Zap className="w-5 h-5 text-[#00ff88]" />
               </div>
             </div>
             <div className="flex flex-col">
-              <span className="font-orbitron font-extrabold text-lg tracking-wider text-white flex items-center gap-1.5">
+              <span className="font-orbitron font-extrabold text-lg tracking-wider text-white flex items-center gap-1.5 whitespace-nowrap">
                 HASHFORGE <span className="text-[#00ff88] drop-shadow-[0_0_8px_#00ff88]">LAB</span>
               </span>
               <span className="text-[10px] text-gray-400 font-mono tracking-tight -mt-1">
-                hashforgelab.co.uk
+                www.hashforgelab.co.uk
               </span>
             </div>
           </a>
@@ -57,35 +70,39 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Primary Section Navigation Links */}
           <nav aria-label="Primary Navigation" className="hidden xl:flex items-center gap-4 ml-4 text-xs font-medium text-gray-300">
             <a
-              href="#mining-calculator"
+              href="/calculators/bitcoin-mining-profitability"
+              onClick={(e) => handleLinkClick(e, '/calculators/bitcoin-mining-profitability')}
               className="hover:text-[#00ff88] transition-colors whitespace-nowrap"
             >
-              kWh Calculator
+              BTC Calculator
             </a>
             <a
-              href="#algorithm-research-hub"
+              href="/calculators/hashrate-converter"
+              onClick={(e) => handleLinkClick(e, '/calculators/hashrate-converter')}
               className="hover:text-[#00ff88] transition-colors whitespace-nowrap"
             >
-              PoW Algorithms
+              Hashrate Converter
             </a>
             <a
-              href="#authority-guides"
+              href="/calculators/mining-electricity-cost"
+              onClick={(e) => handleLinkClick(e, '/calculators/mining-electricity-cost')}
               className="hover:text-[#00ff88] transition-colors whitespace-nowrap"
             >
-              Mining Guides
+              Electricity Cost
             </a>
             <a
-              href="#crypto-minute-predictions"
-              title="Top 20 Crypto 1-Minute Price Predictions & Status"
+              href="/hardware/antminer-s21-pro"
+              onClick={(e) => handleLinkClick(e, '/hardware/antminer-s21-pro')}
               className="hover:text-[#00d4ff] transition-colors whitespace-nowrap"
             >
-              1m Signals
+              ASIC Benchmarks
             </a>
             <a
-              href="#faq-knowledge-base"
+              href="/calculators/solo-mining-odds"
+              onClick={(e) => handleLinkClick(e, '/calculators/solo-mining-odds')}
               className="hover:text-[#00ff88] transition-colors whitespace-nowrap"
             >
-              FAQ
+              Solo Odds
             </a>
             <button
               type="button"

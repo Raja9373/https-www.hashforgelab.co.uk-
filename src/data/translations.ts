@@ -26,14 +26,14 @@ export interface LocaleCopy {
 
 export const LOCALE_COPY: Record<string, LocaleCopy> = {
   en: {
-    pageTitle: 'Hashforge Lab – Free Crypto Mining Simulator | BTC ETH SOL',
+    pageTitle: 'HashForge Lab — Free Crypto Mining Profitability Calculator & Hashrate Lab',
     metaDescription:
-      "World's #1 free crypto mining simulator. Mine Bitcoin, Ethereum & Solana with zero hardware load and 0 electricity bills. 42 languages, 100% safe.",
-    networkBadge: 'NETWORK ACTIVE · 180+ COUNTRIES CONNECTED',
-    heroTitlePrefix: "World's Most Advanced",
-    heroTitleHighlight: 'FREE Mining Lab',
+      'Free crypto mining profitability calculators (BTC, KAS, LTC+DOGE, XMR), hashrate converter, solo block odds, and ASIC/GPU hardware benchmarks with UK, US & EU electricity presets.',
+    networkBadge: 'FREE MINING LAB · 2026 STATIC BASELINES · 42 LANGUAGES',
+    heroTitlePrefix: 'Free Crypto Mining Profitability Calculator &',
+    heroTitleHighlight: 'Hashrate Lab',
     heroDescription:
-      'Free Bitcoin Mining Simulator · Free Ethereum Mining · Free Solana Mining · No hardware. No electricity bill. 100% safe educational simulation. Mine BTC, ETH, SOL & 12+ coins worldwide.',
+      'Calculate Bitcoin (SHA-256), Kaspa, Litecoin + Dogecoin Scrypt, and Monero RandomX profitability, benchmark Antminer S21 Pro / S21 XP / L9 / Bitaxe Gamma / RTX 4090 / Ryzen 9 7950X, or launch the 0W browser simulator.',
     ctaStartMining: 'START FREE MINING NOW',
     ctaNoWallet: 'No wallet needed',
     ctaZeroInvestment: '100% Zero Investment',

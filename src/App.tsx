@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { MiningConsole } from './components/MiningConsole';
@@ -18,11 +18,44 @@ import { MiningEnergyCalculator } from './components/MiningEnergyCalculator';
 import { ContentAuthorityHub } from './components/ContentAuthorityHub';
 import { TrustGovernanceSection, TrustTabId } from './components/TrustGovernanceSection';
 import { Footer } from './components/Footer';
+import { ProgrammaticHubDirectory } from './components/ProgrammaticHubDirectory';
+import { CalculatorPageView } from './components/CalculatorPageView';
+import { HardwareBenchmarkView } from './components/HardwareBenchmarkView';
 import { LANGUAGES, Language } from './data/languages';
 import { getLocaleCopy } from './data/translations';
+import { CALCULATOR_BY_SLUG, CalculatorPageConfig } from './data/calculators';
+import { HARDWARE_BY_SLUG, HardwareBenchmarkConfig } from './data/hardware';
 import { ArrowLeft, Zap, ShieldCheck, ChevronRight } from 'lucide-react';
 
+const CANONICAL_ORIGIN = 'https://www.hashforgelab.co.uk';
+
+function normalizePathname(raw: string): string {
+  const cleaned = raw.replace(/\/index\.html$/i, '').replace(/\/+$/, '');
+  return cleaned === '' ? '/' : cleaned;
+}
+
+function resolveRoute(pathname: string):
+  | { type: 'home' }
+  | { type: 'calculator'; config: CalculatorPageConfig }
+  | { type: 'hardware'; config: HardwareBenchmarkConfig } {
+  const norm = normalizePathname(pathname);
+  if (norm.startsWith('/calculators/')) {
+    const slug = norm.slice('/calculators/'.length);
+    const calc = CALCULATOR_BY_SLUG[slug];
+    if (calc) return { type: 'calculator', config: calc };
+  }
+  if (norm.startsWith('/hardware/')) {
+    const slug = norm.slice('/hardware/'.length);
+    const hw = HARDWARE_BY_SLUG[slug];
+    if (hw) return { type: 'hardware', config: hw };
+  }
+  return { type: 'home' };
+}
+
 export default function App() {
+  const [currentPath, setCurrentPath] = useState<string>(() =>
+    typeof window !== 'undefined' ? normalizePathname(window.location.pathname) : '/'
+  );
   const [currentLang, setCurrentLang] = useState<Language>(LANGUAGES[0]);
   const [isMiningView, setIsMiningView] = useState<boolean>(false);
   const [isShareModalOpen, setIsShareModalOpen] = useState<boolean>(false);
@@ -31,8 +64,35 @@ export default function App() {
   const [onlineMiners, setOnlineMiners] = useState<number>(1284902);
   const [totalMinedUsd] = useState<number>(4200000);
   const [activeTrustTab, setActiveTrustTab] = useState<TrustTabId>('about');
-
   const [activeSectionParam, setActiveSectionParam] = useState<string | null>(null);
+
+  const activeRoute = resolveRoute(currentPath);
+
+  // Navigate to any clean path (/calculators/..., /hardware/..., /)
+  const handleNavigatePath = useCallback((targetPath: string) => {
+    const norm = normalizePathname(targetPath);
+    setCurrentPath(norm);
+    setIsMiningView(false);
+    setActiveSectionParam(null);
+    try {
+      if (norm !== normalizePathname(window.location.pathname) || window.location.search) {
+        window.history.pushState({}, '', norm);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  // Listen to browser Back/Forward buttons
+  useEffect(() => {
+    const onPopState = () => {
+      setCurrentPath(normalizePathname(window.location.pathname));
+      setIsMiningView(window.location.hash === '#simulator');
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   // Read ?lang= and ?section= URL search parameters & hash route on initial load
   useEffect(() => {
@@ -80,12 +140,10 @@ export default function App() {
   const handleSelectLanguage = (lang: Language) => {
     setCurrentLang(lang);
     setActiveSectionParam(null);
+    setCurrentPath('/');
     try {
-      const url = new URL(window.location.href);
-      url.searchParams.delete('section');
-      if (lang.code === 'en') {
-        url.searchParams.delete('lang');
-      } else {
+      const url = new URL(window.location.origin + '/');
+      if (lang.code !== 'en') {
         url.searchParams.set('lang', lang.code);
       }
       window.history.replaceState({}, '', url.toString());
@@ -94,50 +152,138 @@ export default function App() {
     }
   };
 
-  // Synchronize HTML document attributes & canonical URLs (strictly unified to https://www.hashforgelab.co.uk/)
+  // Synchronize HTML document attributes, canonical URLs, and per-route SoftwareApplication + FAQPage JSON-LD
   useEffect(() => {
     try {
-      const bcp47Lang = currentLang.code === 'ng' ? 'en-NG' : currentLang.code;
+      const bcp47Lang =
+        activeRoute.type !== 'home'
+          ? 'en'
+          : currentLang.code === 'ng'
+          ? 'en-NG'
+          : currentLang.code;
       document.documentElement.lang = bcp47Lang;
 
       const sectionMetaMap: Record<string, { title: string; desc: string }> = {
         calculator: {
-          title: 'Crypto Mining Electricity Cost & kWh Calculator | Hashforge Lab',
+          title: 'Crypto Mining Electricity Cost & kWh Calculator | HashForge Lab',
           desc: 'Calculate physical ASIC and GPU crypto mining electricity bills, kWh consumption, and thermal BTU output vs. 0W browser simulation.'
         },
         algorithms: {
-          title: 'Proof-of-Work Algorithms: SHA-256, Scrypt, kHeavyHash & RandomX | Hashforge Lab',
+          title: 'Proof-of-Work Algorithms: SHA-256, Scrypt, kHeavyHash & RandomX | HashForge Lab',
           desc: 'Technical encyclopedia of cryptocurrency consensus and hashing algorithms: Bitcoin SHA-256, Dogecoin Scrypt, Kaspa GHOSTDAG, and Monero RandomX.'
         },
         guides: {
-          title: 'How Proof-of-Work Mining Works: ASIC vs. Cloud vs. Browser Sim | Hashforge Lab',
+          title: 'How Proof-of-Work Mining Works: ASIC vs. Cloud vs. Browser Sim | HashForge Lab',
           desc: 'Peer-reviewed blockchain guides explaining 80-byte block headers, nonces, difficulty adjustments, and hardware vs. cloud mining risks.'
         },
         predictions: {
-          title: 'Top 20 Crypto 1-Minute Momentum Signals (RSI, EMA, Orderbook) | Hashforge Lab',
+          title: 'Top 20 Crypto 1-Minute Momentum Signals (RSI, EMA, Orderbook) | HashForge Lab',
           desc: 'Real-time 60-second cryptocurrency technical momentum monitor tracking RSI(14), EMA crossovers, and orderbook buy walls across the top 20 coins.'
         },
         faq: {
-          title: 'Crypto Mining Simulator FAQ & AEO Knowledge Base | Hashforge Lab',
+          title: 'Crypto Mining Simulator FAQ & AEO Knowledge Base | HashForge Lab',
           desc: 'Verified answers on zero-load browser mining safety, supported PoW algorithms, 1-minute technical indicators, and 42-language accessibility.'
         },
         'editorial-policy': {
-          title: 'Editorial Policy, Fact-Checking & E-E-A-T Governance | Hashforge Lab',
-          desc: 'Read the Hashforge Lab editorial standards, cryptographic whitepaper verification process, UK GDPR privacy policy, and terms of use.'
+          title: 'Editorial Policy, Fact-Checking & E-E-A-T Governance | HashForge Lab',
+          desc: 'Read the HashForge Lab editorial standards, cryptographic whitepaper verification process, UK GDPR privacy policy, and terms of use.'
         }
       };
 
       const localeCopy = getLocaleCopy(currentLang.code, currentLang.nativeName, currentLang.slogan);
       let pageTitle = localeCopy.pageTitle;
       let pageDesc = localeCopy.metaDescription;
-      let canonicalHref = 'https://www.hashforgelab.co.uk/';
+      let canonicalHref = `${CANONICAL_ORIGIN}/`;
+      let routeJsonLd: object | null = null;
 
-      if (activeSectionParam && sectionMetaMap[activeSectionParam] && currentLang.code === 'en') {
+      if (activeRoute.type === 'calculator') {
+        const c = activeRoute.config;
+        pageTitle = c.title;
+        pageDesc = c.metaDescription;
+        canonicalHref = `${CANONICAL_ORIGIN}${c.path}`;
+        routeJsonLd = {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'SoftwareApplication',
+              name: c.title,
+              url: canonicalHref,
+              applicationCategory: 'FinanceApplication',
+              operatingSystem: 'All (Web Browser)',
+              description: c.metaDescription,
+              offers: {
+                '@type': 'Offer',
+                price: '0',
+                priceCurrency: 'USD'
+              }
+            },
+            {
+              '@type': 'FAQPage',
+              mainEntity: c.faqs.map((f) => ({
+                '@type': 'Question',
+                name: f.question,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: f.answer
+                }
+              }))
+            },
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'HashForge Lab', item: `${CANONICAL_ORIGIN}/` },
+                { '@type': 'ListItem', position: 2, name: c.shortName, item: canonicalHref }
+              ]
+            }
+          ]
+        };
+      } else if (activeRoute.type === 'hardware') {
+        const h = activeRoute.config;
+        pageTitle = h.title;
+        pageDesc = h.metaDescription;
+        canonicalHref = `${CANONICAL_ORIGIN}${h.path}`;
+        routeJsonLd = {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'SoftwareApplication',
+              name: h.title,
+              url: canonicalHref,
+              applicationCategory: 'FinanceApplication',
+              operatingSystem: 'All (Web Browser)',
+              description: h.metaDescription,
+              offers: {
+                '@type': 'Offer',
+                price: '0',
+                priceCurrency: 'USD'
+              }
+            },
+            {
+              '@type': 'FAQPage',
+              mainEntity: h.faqs.map((f) => ({
+                '@type': 'Question',
+                name: f.question,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: f.answer
+                }
+              }))
+            },
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'HashForge Lab', item: `${CANONICAL_ORIGIN}/` },
+                { '@type': 'ListItem', position: 2, name: `${h.name} Benchmark`, item: canonicalHref }
+              ]
+            }
+          ]
+        };
+      } else if (activeSectionParam && sectionMetaMap[activeSectionParam] && currentLang.code === 'en') {
         pageTitle = sectionMetaMap[activeSectionParam].title;
         pageDesc = sectionMetaMap[activeSectionParam].desc;
-        canonicalHref = `https://www.hashforgelab.co.uk/?section=${activeSectionParam}`;
+        canonicalHref = `${CANONICAL_ORIGIN}/?section=${activeSectionParam}`;
       } else if (currentLang.code !== 'en') {
-        canonicalHref = `https://www.hashforgelab.co.uk/?lang=${currentLang.code}`;
+        canonicalHref = `${CANONICAL_ORIGIN}/?lang=${currentLang.code}`;
       }
 
       document.title = pageTitle;
@@ -163,10 +309,24 @@ export default function App() {
         document.head.appendChild(canonicalLink);
       }
       canonicalLink.setAttribute('href', canonicalHref);
+
+      // Update or remove route-specific SoftwareApplication + FAQPage JSON-LD
+      const existingRouteLd = document.getElementById('route-jsonld');
+      if (routeJsonLd) {
+        const scriptEl = existingRouteLd ?? document.createElement('script');
+        scriptEl.id = 'route-jsonld';
+        scriptEl.setAttribute('type', 'application/ld+json');
+        scriptEl.textContent = JSON.stringify(routeJsonLd);
+        if (!existingRouteLd) {
+          document.head.appendChild(scriptEl);
+        }
+      } else if (existingRouteLd) {
+        existingRouteLd.remove();
+      }
     } catch {
       // ignore
     }
-  }, [currentLang, activeSectionParam]);
+  }, [activeRoute, currentLang, activeSectionParam]);
 
   // Fluctuating real-time online miner counter
   useEffect(() => {
@@ -177,13 +337,20 @@ export default function App() {
   }, []);
 
   const handleStartMining = () => {
+    if (currentPath !== '/') {
+      setCurrentPath('/');
+      try {
+        window.history.pushState({}, '', '/#simulator');
+      } catch {
+        // ignore
+      }
+    }
     setIsMiningView(true);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleBackToHero = () => {
-    setIsMiningView(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    handleNavigatePath('/');
   };
 
   const handleNavigateSection = (sectionId: string) => {
@@ -191,12 +358,18 @@ export default function App() {
       handleStartMining();
       return;
     }
-    if (isMiningView) {
+    if (currentPath !== '/' || isMiningView) {
+      setCurrentPath('/');
       setIsMiningView(false);
+      try {
+        window.history.pushState({}, '', '/');
+      } catch {
+        // ignore
+      }
       setTimeout(() => {
         const el = document.getElementById(sectionId);
         el?.scrollIntoView({ behavior: 'smooth' });
-      }, 100);
+      }, 120);
     } else {
       const el = document.getElementById(sectionId);
       el?.scrollIntoView({ behavior: 'smooth' });
@@ -215,6 +388,7 @@ export default function App() {
         onOpenAuditModal={() => setIsAuditModalOpen(true)}
         soundEnabled={soundEnabled}
         onToggleSound={() => setSoundEnabled(!soundEnabled)}
+        onNavigatePath={handleNavigatePath}
       />
 
       {/* Live Mining Feed Worldwide Ticker */}
@@ -241,14 +415,14 @@ export default function App() {
             >
               <a
                 itemProp="item"
-                href="https://www.hashforgelab.co.uk/"
+                href={`${CANONICAL_ORIGIN}/`}
                 onClick={(e) => {
                   e.preventDefault();
                   handleBackToHero();
                 }}
                 className="text-gray-300 hover:text-[#00ff88] transition-colors"
               >
-                <span itemProp="name">Hashforge Lab</span>
+                <span itemProp="name">HashForge Lab</span>
               </a>
               <meta itemProp="position" content="1" />
             </li>
@@ -261,23 +435,43 @@ export default function App() {
               itemType="https://schema.org/ListItem"
               className="flex items-center gap-1"
             >
-              <a
-                itemProp="item"
-                href={isMiningView ? 'https://www.hashforgelab.co.uk/#simulator' : 'https://www.hashforgelab.co.uk/#mining-calculator'}
-                onClick={(e) => {
-                  e.preventDefault();
-                  if (!isMiningView) handleStartMining();
-                }}
-                className="text-[#00ff88] font-semibold hover:underline"
-              >
-                <span itemProp="name">
-                  {isMiningView ? 'Worldwide Mining Console' : 'Overview & Research Portal'}
-                </span>
-              </a>
+              {activeRoute.type === 'calculator' ? (
+                <a
+                  itemProp="item"
+                  href={`${CANONICAL_ORIGIN}${activeRoute.config.path}`}
+                  onClick={(e) => e.preventDefault()}
+                  className="text-[#00ff88] font-semibold"
+                >
+                  <span itemProp="name">{activeRoute.config.shortName}</span>
+                </a>
+              ) : activeRoute.type === 'hardware' ? (
+                <a
+                  itemProp="item"
+                  href={`${CANONICAL_ORIGIN}${activeRoute.config.path}`}
+                  onClick={(e) => e.preventDefault()}
+                  className="text-[#00d4ff] font-semibold"
+                >
+                  <span itemProp="name">{activeRoute.config.name} Benchmark</span>
+                </a>
+              ) : (
+                <a
+                  itemProp="item"
+                  href={isMiningView ? `${CANONICAL_ORIGIN}/#simulator` : `${CANONICAL_ORIGIN}/#calculators-hardware-directory`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    if (!isMiningView) handleStartMining();
+                  }}
+                  className="text-[#00ff88] font-semibold hover:underline"
+                >
+                  <span itemProp="name">
+                    {isMiningView ? 'Worldwide Mining Console' : 'Profitability Calculators & Mining Lab'}
+                  </span>
+                </a>
+              )}
               <meta itemProp="position" content="2" />
             </li>
 
-            {currentLang.code !== 'en' && (
+            {activeRoute.type === 'home' && currentLang.code !== 'en' && (
               <>
                 <ChevronRight className="w-3 h-3 text-gray-600" />
                 <li className="text-[#00d4ff]">
@@ -288,20 +482,59 @@ export default function App() {
           </ol>
 
           <div className="hidden md:flex items-center gap-3 text-[11px]">
-            <a href="#mining-calculator" className="hover:text-white transition-colors">
-              Calculator
+            <a
+              href="/calculators/bitcoin-mining-profitability"
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavigatePath('/calculators/bitcoin-mining-profitability');
+              }}
+              className="hover:text-white transition-colors"
+            >
+              BTC Calc
             </a>
             <span aria-hidden="true">·</span>
-            <a href="#algorithm-research-hub" className="hover:text-white transition-colors">
-              Algorithms
+            <a
+              href="/calculators/kaspa-mining-calculator"
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavigatePath('/calculators/kaspa-mining-calculator');
+              }}
+              className="hover:text-white transition-colors"
+            >
+              Kaspa Calc
             </a>
             <span aria-hidden="true">·</span>
-            <a href="#authority-guides" className="hover:text-white transition-colors">
-              Pillar Guides
+            <a
+              href="/calculators/hashrate-converter"
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavigatePath('/calculators/hashrate-converter');
+              }}
+              className="hover:text-white transition-colors"
+            >
+              Hashrate Converter
             </a>
             <span aria-hidden="true">·</span>
-            <a href="#trust-governance-center" className="hover:text-white transition-colors">
-              Editorial Policy
+            <a
+              href="/hardware/antminer-s21-pro"
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavigatePath('/hardware/antminer-s21-pro');
+              }}
+              className="hover:text-white transition-colors"
+            >
+              S21 Pro
+            </a>
+            <span aria-hidden="true">·</span>
+            <a
+              href="/hardware/bitaxe-gamma"
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavigatePath('/hardware/bitaxe-gamma');
+              }}
+              className="hover:text-white transition-colors"
+            >
+              Bitaxe Gamma
             </a>
           </div>
         </div>
@@ -309,7 +542,19 @@ export default function App() {
 
       {/* Main View Area */}
       <main className="flex-grow">
-        {!isMiningView ? (
+        {activeRoute.type === 'calculator' ? (
+          <CalculatorPageView
+            config={activeRoute.config}
+            onNavigatePath={handleNavigatePath}
+            onLaunchSimulator={handleStartMining}
+          />
+        ) : activeRoute.type === 'hardware' ? (
+          <HardwareBenchmarkView
+            hardware={activeRoute.config}
+            onNavigatePath={handleNavigatePath}
+            onLaunchSimulator={handleStartMining}
+          />
+        ) : !isMiningView ? (
           <div>
             <HeroSection
               currentLang={currentLang}
@@ -318,6 +563,9 @@ export default function App() {
               onlineMiners={onlineMiners}
               totalMinedUsd={totalMinedUsd}
             />
+
+            {/* Prominent Crawlable Programmatic Calculators & Hardware Benchmarks Directory */}
+            <ProgrammaticHubDirectory onNavigatePath={handleNavigatePath} />
 
             {/* SEO • GEO • AEO Live Audit Indicator Banner */}
             <div className="max-w-5xl mx-auto px-4 sm:px-6 mb-8">
@@ -334,12 +582,9 @@ export default function App() {
                       <span className="font-orbitron font-bold text-xs text-white">
                         SEO, SEARCH INTENT &amp; GSC READINESS CENTER
                       </span>
-                      <span className="text-[11px] font-mono text-[#00ff88] font-bold">
-                        · 98/100 Internal Technical Score
-                      </span>
                     </div>
                     <p className="text-[11px] text-gray-400">
-                      Canonical www unified, 42 BCP-47 Hreflangs, 3 XML Sitemaps, 5 Search Intent Clusters &amp; E-E-A-T Governance verified.
+                      Canonical www unified, 15 pre-rendered Calculator &amp; Hardware pages, 42 BCP-47 Hreflangs, SoftwareApplication + FAQPage JSON-LD verified.
                     </p>
                   </div>
                 </div>
@@ -411,7 +656,7 @@ export default function App() {
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-orbitron font-bold text-gray-200 hover:text-white transition-all cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4 text-[#00ff88]" />
-                <span>BACK TO OVERVIEW &amp; RESEARCH GUIDES</span>
+                <span>BACK TO OVERVIEW &amp; CALCULATORS</span>
               </button>
             </div>
 
@@ -458,6 +703,7 @@ export default function App() {
         currentLang={currentLang}
         onSelectTrustTab={setActiveTrustTab}
         onStartMining={handleStartMining}
+        onNavigatePath={handleNavigatePath}
       />
     </div>
   );

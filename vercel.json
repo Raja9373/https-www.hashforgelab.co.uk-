@@ -2,6 +2,19 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "routes": [
     {
+      "src": "^/(.*)$",
+      "has": [
+        {
+          "type": "host",
+          "value": "hashforgelab.co.uk"
+        }
+      ],
+      "status": 301,
+      "headers": {
+        "Location": "https://www.hashforgelab.co.uk/$1"
+      }
+    },
+    {
       "src": "^/(sitemap|sitemap-index|sitemap-guides)\\.xml$",
       "headers": {
         "X-Robots-Tag": "noindex, follow",
@@ -9,6 +22,21 @@
       },
       "continue": true
     },
+    { "src": "^/calculators/bitcoin-mining-profitability/?$", "dest": "/calculators/bitcoin-mining-profitability.html" },
+    { "src": "^/calculators/kaspa-mining-calculator/?$", "dest": "/calculators/kaspa-mining-calculator.html" },
+    { "src": "^/calculators/litecoin-dogecoin-merge-mining/?$", "dest": "/calculators/litecoin-dogecoin-merge-mining.html" },
+    { "src": "^/calculators/monero-cpu-mining-calculator/?$", "dest": "/calculators/monero-cpu-mining-calculator.html" },
+    { "src": "^/calculators/hashrate-converter/?$", "dest": "/calculators/hashrate-converter.html" },
+    { "src": "^/calculators/mining-electricity-cost/?$", "dest": "/calculators/mining-electricity-cost.html" },
+    { "src": "^/calculators/solo-mining-odds/?$", "dest": "/calculators/solo-mining-odds.html" },
+    { "src": "^/hardware/antminer-s21-pro/?$", "dest": "/hardware/antminer-s21-pro.html" },
+    { "src": "^/hardware/antminer-s21-xp/?$", "dest": "/hardware/antminer-s21-xp.html" },
+    { "src": "^/hardware/antminer-l9/?$", "dest": "/hardware/antminer-l9.html" },
+    { "src": "^/hardware/whatsminer-m60s/?$", "dest": "/hardware/whatsminer-m60s.html" },
+    { "src": "^/hardware/iceriver-ks5l/?$", "dest": "/hardware/iceriver-ks5l.html" },
+    { "src": "^/hardware/bitaxe-gamma/?$", "dest": "/hardware/bitaxe-gamma.html" },
+    { "src": "^/hardware/nvidia-rtx-4090/?$", "dest": "/hardware/nvidia-rtx-4090.html" },
+    { "src": "^/hardware/amd-ryzen-9-7950x/?$", "dest": "/hardware/amd-ryzen-9-7950x.html" },
     { "src": "^/$", "has": [{ "type": "query", "key": "lang", "value": "hi" }], "dest": "/locales/hi.html" },
     { "src": "^/$", "has": [{ "type": "query", "key": "lang", "value": "es" }], "dest": "/locales/es.html" },
     { "src": "^/$", "has": [{ "type": "query", "key": "lang", "value": "ar" }], "dest": "/locales/ar.html" },

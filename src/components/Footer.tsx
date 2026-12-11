@@ -1,6 +1,8 @@
 import React from 'react';
 import { Zap } from 'lucide-react';
 import { LANGUAGES, Language } from '../data/languages';
+import { CALCULATOR_PAGES } from '../data/calculators';
+import { HARDWARE_BENCHMARKS } from '../data/hardware';
 import { TrustTabId } from './TrustGovernanceSection';
 
 interface FooterProps {
@@ -8,19 +10,31 @@ interface FooterProps {
   currentLang: Language;
   onSelectTrustTab?: (tab: TrustTabId) => void;
   onStartMining?: () => void;
+  onNavigatePath?: (path: string) => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({
   onSelectLang,
   currentLang,
   onSelectTrustTab,
-  onStartMining
+  onStartMining,
+  onNavigatePath
 }) => {
   const handleTrustNav = (tab: TrustTabId) => {
     if (onSelectTrustTab) onSelectTrustTab(tab);
-    const el = document.getElementById('trust-governance-center');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+    if (onNavigatePath && window.location.pathname !== '/') {
+      onNavigatePath('/');
+    }
+    setTimeout(() => {
+      const el = document.getElementById('trust-governance-center');
+      el?.scrollIntoView({ behavior: 'smooth' });
+    }, 80);
+  };
+
+  const handleRouteClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    if (onNavigatePath) {
+      e.preventDefault();
+      onNavigatePath(path);
     }
   };
 
@@ -40,81 +54,68 @@ export const Footer: React.FC<FooterProps> = ({
               </span>
             </div>
             <p className="text-gray-400 text-xs leading-relaxed max-w-md">
-              World&apos;s #1 Free Educational Crypto Mining Simulator &amp; Proof-of-Work Research Platform. Practice SHA-256, Scrypt, kHeavyHash, and RandomX difficulty calculations in 42 languages at 0 Watts of physical hardware load.
+              Free Crypto Mining Profitability Calculator, Hashrate Converter &amp; ASIC/GPU Benchmark Lab. Model SHA-256, kHeavyHash, Scrypt AuxPoW, and RandomX yields at 0 Watts of browser hardware load.
             </p>
             <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-gray-300">
-              <span>100% Safe Browser Simulation</span>
+              <span>100% Client-Side</span>
               <span aria-hidden="true">·</span>
               <span>0W Electric Cost</span>
               <span aria-hidden="true">·</span>
               <span>London, UK (ISO: GB)</span>
             </div>
+            <div className="pt-1">
+              <a
+                href="/#simulator"
+                onClick={(e) => {
+                  if (onStartMining) {
+                    e.preventDefault();
+                    onStartMining();
+                  }
+                }}
+                className="inline-block text-xs font-mono text-[#00ff88] hover:underline"
+              >
+                Launch Interactive Mining Lab →
+              </a>
+            </div>
           </div>
 
-          {/* Column 3: Interactive Tools & Simulators */}
+          {/* Column 3: Core Mining Calculators */}
           <div>
             <h3 className="font-orbitron font-bold text-white text-xs uppercase tracking-wider mb-3">
-              Simulation &amp; Tools
+              Mining Calculators
             </h3>
             <ul className="space-y-2 text-xs">
-              <li>
-                <a
-                  href="#simulator"
-                  onClick={(e) => {
-                    if (onStartMining) {
-                      e.preventDefault();
-                      onStartMining();
-                    }
-                  }}
-                  className="hover:text-[#00ff88] transition-colors"
-                >
-                  Worldwide Mining Console
-                </a>
-              </li>
-              <li>
-                <a href="#mining-calculator" className="hover:text-[#00ff88] transition-colors">
-                  PoW Electricity &amp; kWh Calculator
-                </a>
-              </li>
-              <li>
-                <a href="#crypto-minute-predictions" className="hover:text-[#00ff88] transition-colors">
-                  1-Minute Crypto Momentum Tracker
-                </a>
-              </li>
-              <li>
-                <a href="#hardware-health" className="hover:text-[#00ff88] transition-colors">
-                  Virtual Hardware Health (0% Load)
-                </a>
-              </li>
+              {CALCULATOR_PAGES.map((calc) => (
+                <li key={calc.slug}>
+                  <a
+                    href={calc.path}
+                    onClick={(e) => handleRouteClick(e, calc.path)}
+                    className="hover:text-[#00ff88] transition-colors"
+                  >
+                    {calc.shortName}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Column 4: Pillar Guides & Algorithm Specs */}
+          {/* Column 4: Hardware Benchmarks */}
           <div>
             <h3 className="font-orbitron font-bold text-white text-xs uppercase tracking-wider mb-3">
-              Research &amp; Guides
+              Hardware Benchmarks
             </h3>
             <ul className="space-y-2 text-xs">
-              <li>
-                <a href="#algorithm-research-hub" className="hover:text-[#00d4ff] transition-colors">
-                  SHA-256 &amp; PoW Encyclopedia
-                </a>
-              </li>
-              <li>
-                <a href="#authority-guides" className="hover:text-[#00d4ff] transition-colors">
-                  How Proof-of-Work Nonces Work
-                </a>
-              </li>
-              <li>
-                <a href="#authority-guides" className="hover:text-[#00d4ff] transition-colors">
-                  ASIC vs. Cloud vs. Browser Sim
-                </a>
-              </li>
-              <li>
-                <a href="#faq-knowledge-base" className="hover:text-[#00d4ff] transition-colors">
-                  Frequently Asked Questions (AEO)
-                </a>
-              </li>
+              {HARDWARE_BENCHMARKS.map((hw) => (
+                <li key={hw.slug}>
+                  <a
+                    href={hw.path}
+                    onClick={(e) => handleRouteClick(e, hw.path)}
+                    className="hover:text-[#00d4ff] transition-colors"
+                  >
+                    {hw.name} ({hw.primaryCoin.symbol})
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 

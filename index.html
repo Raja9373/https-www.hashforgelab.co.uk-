@@ -50,8 +50,8 @@
     <script src="https://quge5.com/88/tag.min.js" data-zone="273220" async data-cfasync="false"></script>
 
     <!-- SEO: Title & Meta Description (Length & CTR Optimized) -->
-    <title>Hashforge Lab – Free Crypto Mining Simulator | BTC ETH SOL</title>
-    <meta name="description" content="World's #1 free crypto mining simulator. Mine Bitcoin, Ethereum &amp; Solana with zero hardware load and 0 electricity bills. 42 languages, 100% safe." />
+    <title>HashForge Lab — Free Crypto Mining Profitability Calculator &amp; Hashrate Lab</title>
+    <meta name="description" content="Free crypto mining profitability calculators (BTC, KAS, LTC+DOGE, XMR), hashrate converter, solo block odds, and ASIC/GPU hardware benchmarks with UK, US &amp; EU electricity presets." />
 
 
     <meta name="keywords" content="free crypto mining, free bitcoin mining simulator, top 20 crypto 1 minute price prediction, which crypto will rise next minute, crypto rising and falling status live, real time 1 minute crypto trend forecaster, mine ethereum free online, solana mining simulator, dogecoin free mining, फ्री बिटकॉइन माइनिंग, हर मिनट क्रिप्टो प्रेडिक्शन, कौन सा कॉइन ऊपर जाएगा और कौन सा नीचे, मुफ्त क्रिप्टो माइनिंग, minería de criptomonedas gratis, prediccion de criptomonedas cada minuto, que criptomoneda subira o bajara, simulador mineria bitcoin, تعدين بيتكوين مجاني, محاكي تعدين العملات الرقمية, minage crypto gratuit, kostenloses krypto mining, бесплатный майнинг криптовалют, 無料暗号資産マイニング, mineração de criptomoedas grátis, 免费加密货币挖矿, ücretsiz kripto madenciliği, đào coin miễn phí, mining kripto gratis, ขุดคริปโตฟรี, darmowy mining kryptowalut, gratis crypto mining, безкоштовний майнінг, 무료 크립토 채굴, mining criptovalute gratuito, مفت بٹ کوائن مائننگ, ফ্রি ক্রিপ্টো মাইনিং, hashforgelab.co.uk" />
@@ -121,16 +121,16 @@
     <link rel="alternate" hreflang="ha" href="https://www.hashforgelab.co.uk/?lang=ha" />
 
     <!-- Open Graph (WhatsApp, Telegram, Facebook, LinkedIn, Discord) -->
-    <meta property="og:title" content="Hashforge Lab – Free Crypto Mining Simulator | BTC ETH SOL" />
-    <meta property="og:description" content="⚡ No hardware. Zero electricity. Simulate Bitcoin, Ethereum, Solana &amp; 12+ coins free. 100% safe educational simulation in 42 languages." />
+    <meta property="og:title" content="HashForge Lab — Free Crypto Mining Profitability Calculator &amp; Hashrate Lab" />
+    <meta property="og:description" content="Free Bitcoin, Kaspa, LTC+DOGE &amp; Monero mining profitability calculators, hashrate converter, solo block odds &amp; ASIC/GPU hardware benchmarks." />
     <meta property="og:image" content="https://www.hashforgelab.co.uk/og-image.svg" />
     <meta property="og:image:type" content="image/svg+xml" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Hashforge Lab Free Crypto Mining Simulator Preview" />
+    <meta property="og:image:alt" content="HashForge Lab Free Crypto Mining Profitability Calculator &amp; Hashrate Lab" />
     <meta property="og:url" content="https://www.hashforgelab.co.uk/" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Hashforge Lab" />
+    <meta property="og:site_name" content="HashForge Lab" />
     <meta property="og:locale" content="en_GB" />
     <meta property="og:locale:alternate" content="hi_IN" />
     <meta property="og:locale:alternate" content="es_ES" />
@@ -147,20 +147,22 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@hashforgelab" />
     <meta name="twitter:creator" content="@hashforgelab" />
-    <meta name="twitter:title" content="Hashforge Lab – Free Crypto Mining Simulator | BTC ETH SOL" />
-    <meta name="twitter:description" content="Free crypto mining simulator - Mine BTC, ETH, SOL without hardware! 42 languages, 180+ countries. www.hashforgelab.co.uk" />
+    <meta name="twitter:title" content="HashForge Lab — Free Crypto Mining Profitability Calculator &amp; Hashrate Lab" />
+    <meta name="twitter:description" content="Free crypto mining profitability calculators (BTC, KAS, LTC+DOGE, XMR), hashrate converter, solo odds &amp; ASIC/GPU benchmarks. www.hashforgelab.co.uk" />
     <meta name="twitter:image" content="https://www.hashforgelab.co.uk/og-image.svg" />
-    <meta name="twitter:image:alt" content="Hashforge Lab Free Crypto Mining Simulator Banner" />
+    <meta name="twitter:image:alt" content="HashForge Lab Free Crypto Mining Profitability Calculator Banner" />
 
-    <!-- Synchronous Head Canonical & Locale Bootstrapper (Prevents SPA Stage-1 Canonical Mismatch on ?lang= and ?section=) -->
+    <!-- Synchronous Head Canonical & Locale Bootstrapper (Supports /calculators/*, /hardware/*, ?lang=, ?section=) -->
     <script>
       (function() {
         try {
+          var pathname = (window.location.pathname || '/').replace(/\/index\.html$/i, '').replace(/\/+$/, '') || '/';
           var params = new URLSearchParams(window.location.search);
           var lang = (params.get('lang') || '').toLowerCase();
           var section = (params.get('section') || '').toLowerCase();
-          var baseUrl = 'https://www.hashforgelab.co.uk/';
-          var canonicalUrl = baseUrl;
+          var origin = 'https://www.hashforgelab.co.uk';
+          var baseUrl = origin + '/';
+          var canonicalUrl = pathname !== '/' ? origin + pathname : baseUrl;
 
           var headMeta = {
             zh: {
@@ -205,24 +207,26 @@
             }
           };
 
-          if (lang && lang !== 'en') {
-            document.documentElement.lang = lang === 'ng' ? 'en-NG' : lang;
-            canonicalUrl = baseUrl + '?lang=' + encodeURIComponent(lang);
-            if (headMeta[lang]) {
-              document.title = headMeta[lang].title;
-              var descEl = document.querySelector('meta[name="description"]');
-              if (descEl) descEl.setAttribute('content', headMeta[lang].desc);
-              var ogTitle = document.querySelector('meta[property="og:title"]');
-              if (ogTitle) ogTitle.setAttribute('content', headMeta[lang].title);
-              var ogDesc = document.querySelector('meta[property="og:description"]');
-              if (ogDesc) ogDesc.setAttribute('content', headMeta[lang].desc);
-              var twTitle = document.querySelector('meta[name="twitter:title"]');
-              if (twTitle) twTitle.setAttribute('content', headMeta[lang].title);
-              var twDesc = document.querySelector('meta[name="twitter:description"]');
-              if (twDesc) twDesc.setAttribute('content', headMeta[lang].desc);
+          if (pathname === '/') {
+            if (lang && lang !== 'en') {
+              document.documentElement.lang = lang === 'ng' ? 'en-NG' : lang;
+              canonicalUrl = baseUrl + '?lang=' + encodeURIComponent(lang);
+              if (headMeta[lang]) {
+                document.title = headMeta[lang].title;
+                var descEl = document.querySelector('meta[name="description"]');
+                if (descEl) descEl.setAttribute('content', headMeta[lang].desc);
+                var ogTitle = document.querySelector('meta[property="og:title"]');
+                if (ogTitle) ogTitle.setAttribute('content', headMeta[lang].title);
+                var ogDesc = document.querySelector('meta[property="og:description"]');
+                if (ogDesc) ogDesc.setAttribute('content', headMeta[lang].desc);
+                var twTitle = document.querySelector('meta[name="twitter:title"]');
+                if (twTitle) twTitle.setAttribute('content', headMeta[lang].title);
+                var twDesc = document.querySelector('meta[name="twitter:description"]');
+                if (twDesc) twDesc.setAttribute('content', headMeta[lang].desc);
+              }
+            } else if (section) {
+              canonicalUrl = baseUrl + '?section=' + encodeURIComponent(section);
             }
-          } else if (section) {
-            canonicalUrl = baseUrl + '?section=' + encodeURIComponent(section);
           }
 
           var ogUrl = document.querySelector('meta[property="og:url"]');
