@@ -206,23 +206,23 @@ export const Footer: React.FC<FooterProps> = ({
           </span>
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-3 gap-y-1.5 text-[11px]">
             {LANGUAGES.map((l) => {
-              const hrefUrl = l.code === 'en' ? '/' : `/?lang=${l.code}`;
               return (
-                <a
+                <button
                   key={l.code}
-                  href={hrefUrl}
-                  hrefLang={l.code === 'ng' ? 'en-NG' : l.code}
-                  onClick={(e) => {
-                    e.preventDefault();
+                  type="button"
+                  onClick={() => {
+                    try {
+                      localStorage.setItem('hashforge_lang', l.code);
+                    } catch {}
                     onSelectLang(l);
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className={`hover:text-[#00ff88] transition-colors ${
+                  className={`hover:text-[#00ff88] transition-colors bg-transparent border-0 cursor-pointer p-0 text-xs ${
                     currentLang.code === l.code ? 'text-[#00ff88] font-bold underline' : 'text-gray-400'
                   }`}
                 >
                   {l.flag} {l.name}
-                </a>
+                </button>
               );
             })}
           </div>

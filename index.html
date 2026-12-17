@@ -152,7 +152,7 @@
     <meta name="twitter:image" content="https://www.hashforgelab.co.uk/og-image.svg" />
     <meta name="twitter:image:alt" content="HashForge Lab Free Crypto Mining Profitability Calculator Banner" />
 
-    <!-- Synchronous Head Canonical & Locale Bootstrapper (Supports /calculators/*, /hardware/*, ?lang=, ?section=) -->
+    <!-- Synchronous Head Canonical & Locale Bootstrapper (Supports /calculators/*, /hardware/*, enforces noindex on ?lang=) -->
     <script>
       (function() {
         try {
@@ -163,6 +163,19 @@
           var origin = 'https://www.hashforgelab.co.uk';
           var baseUrl = origin + '/';
           var canonicalUrl = pathname !== '/' ? origin + pathname : baseUrl;
+
+          // If ?lang= query parameter is present, prevent crawl bloat by setting robots to noindex, follow
+          if (lang) {
+            var robotsMeta = document.querySelector('meta[name="robots"]');
+            if (robotsMeta) {
+              robotsMeta.setAttribute('content', 'noindex, follow');
+            } else {
+              var r = document.createElement('meta');
+              r.setAttribute('name', 'robots');
+              r.setAttribute('content', 'noindex, follow');
+              document.head.appendChild(r);
+            }
+          }
 
           var headMeta = {
             zh: {
@@ -202,7 +215,7 @@
               desc: '世界最先端の無料ブラウザ暗号資産マイニングシミュレーター。ハードウェア負荷ゼロ・電気代ゼロで、ビットコイン、イーサリアム、ソラナの仕組みを安全に体験。'
             },
             tr: {
-              title: 'Hashforge Lab – Ücretsiz Kripto Madencilik Simülatörü | BTC ETH SOL',
+              title: 'Hashforge Lab – Ücretsiz Krypto Madencilik Simülatörü | BTC ETH SOL',
               desc: 'Donanım yükü ve elektrik faturası olmadan tarayıcıda ücretsiz Bitcoin, Ethereum ve Solana madenciliğini simüle edin. 42 dilde %100 güvenli eğitim platformu.'
             }
           };
@@ -210,7 +223,6 @@
           if (pathname === '/') {
             if (lang && lang !== 'en') {
               document.documentElement.lang = lang === 'ng' ? 'en-NG' : lang;
-              canonicalUrl = baseUrl + '?lang=' + encodeURIComponent(lang);
               if (headMeta[lang]) {
                 document.title = headMeta[lang].title;
                 var descEl = document.querySelector('meta[name="description"]');

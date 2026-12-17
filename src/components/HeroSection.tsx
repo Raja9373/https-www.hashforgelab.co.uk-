@@ -70,14 +70,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
           <div className="flex flex-wrap items-center justify-center gap-2 max-w-4xl mx-auto">
             {LANGUAGES.slice(0, 14).map((lang) => {
-              const hrefUrl = lang.code === 'en' ? '/' : `/?lang=${lang.code}`;
               return (
-                <a
+                <button
                   key={lang.code}
-                  href={hrefUrl}
-                  hrefLang={lang.code === 'ng' ? 'en-NG' : lang.code}
-                  onClick={(e) => {
-                    e.preventDefault();
+                  type="button"
+                  onClick={() => {
+                    try {
+                      localStorage.setItem('hashforge_lang', lang.code);
+                    } catch {}
                     onSelectLang(lang);
                   }}
                   className={`px-3 py-1.5 rounded-full text-xs transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${
@@ -88,7 +88,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 >
                   <span>{lang.flag}</span>
                   <span>{lang.nativeName}</span>
-                </a>
+                </button>
               );
             })}
             <button

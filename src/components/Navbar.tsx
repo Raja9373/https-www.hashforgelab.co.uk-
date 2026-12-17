@@ -197,7 +197,11 @@ export const Navbar: React.FC<NavbarProps> = ({
                   {filteredLangs.map((lang) => (
                     <button
                       key={lang.code}
+                      type="button"
                       onClick={() => {
+                        try {
+                          localStorage.setItem('hashforge_lang', lang.code);
+                        } catch {}
                         onSelectLang(lang);
                         setLangDropdownOpen(false);
                       }}

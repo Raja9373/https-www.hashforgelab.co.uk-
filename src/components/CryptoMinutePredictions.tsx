@@ -118,10 +118,10 @@ export const CryptoMinutePredictions: React.FC<CryptoMinutePredictionsProps> = (
           </div>
 
           <h2 className="font-orbitron font-extrabold text-2xl sm:text-3xl text-white tracking-tight">
-            1-Minute Crypto Price Prediction &amp; Status
+            Educational Technical Indicator Simulator (RSI &amp; Momentum Demo)
           </h2>
           <p className="text-xs sm:text-sm text-gray-400 font-mono mt-1 max-w-2xl">
-            Real-time algorithmic momentum signals forecasting which top 20 cryptocurrencies will rise (▲) or fall (▼) in the next 60 seconds.
+            Simulated algorithmic momentum indicators demonstrating RSI(14) and EMA crossover analysis across top 20 crypto assets. For educational research only — not financial advice.
           </p>
         </div>
 
