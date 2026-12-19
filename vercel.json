@@ -37,6 +37,17 @@
     { "src": "^/hardware/bitaxe-gamma/?$", "dest": "/hardware/bitaxe-gamma.html" },
     { "src": "^/hardware/nvidia-rtx-4090/?$", "dest": "/hardware/nvidia-rtx-4090.html" },
     { "src": "^/hardware/amd-ryzen-9-7950x/?$", "dest": "/hardware/amd-ryzen-9-7950x.html" },
+    {
+      "src": "^/$",
+      "has": [
+        {
+          "type": "query",
+          "key": "section",
+          "value": "guides"
+        }
+      ],
+      "dest": "/sections/guides.html"
+    },
     { "handle": "filesystem" },
     { "src": "/(.*)", "dest": "/index.html" }
   ]

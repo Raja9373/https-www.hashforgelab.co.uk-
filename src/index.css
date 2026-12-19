@@ -69,3 +69,83 @@
   -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
 }
 
+@layer components {
+  .quick-answer-box {
+    max-width: 48rem;
+    margin: 0 auto 1.5rem;
+    padding: 1rem 1.25rem;
+    border-radius: 1rem;
+    background: linear-gradient(135deg, rgba(0, 255, 136, 0.08), rgba(0, 212, 255, 0.05));
+    border: 1px solid rgba(0, 255, 136, 0.32);
+    border-left: 4px solid #00ff88;
+    color: #e5e7eb;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    text-align: left;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+  }
+
+  .quick-answer-box strong {
+    color: #00ff88;
+    font-weight: 700;
+  }
+
+  .faq-section {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+
+  .faq-item {
+    padding: 1.125rem 1.25rem;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .faq-item:hover {
+    border-color: rgba(0, 255, 136, 0.32);
+    background: rgba(255, 255, 255, 0.055);
+  }
+
+  .trending-block {
+    padding: 1.25rem;
+    border-radius: 1.25rem;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(0, 212, 255, 0.04));
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+  }
+
+  .trending-link {
+    display: block;
+    height: 100%;
+    padding: 0.875rem 1rem;
+    border-radius: 0.875rem;
+    background: rgba(6, 10, 20, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+  }
+
+  .trending-link:hover {
+    border-color: rgba(0, 255, 136, 0.45);
+    background: rgba(0, 255, 136, 0.05);
+    transform: translateY(-1px);
+  }
+
+  @media (min-width: 640px) {
+    .quick-answer-box {
+      padding: 1.125rem 1.5rem;
+      font-size: 1rem;
+    }
+
+    .faq-item {
+      padding: 1.25rem 1.5rem;
+    }
+
+    .trending-block {
+      padding: 1.5rem;
+    }
+  }
+}
+
+

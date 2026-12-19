@@ -45,6 +45,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </span>
         </h1>
 
+        {/* Quick Answer Box (Directly below H1) */}
+        <div className="quick-answer-box" role="region" aria-label="Quick Answer">
+          <p>
+            <strong>Quick Answer:</strong> HashForge Lab is a 100% free, 0W browser-based crypto mining lab and simulator. You can run a free miner for Bitcoin (BTC), Ethereum (ETH), Solana (SOL), and 12+ altcoins without buying hardware, connecting a wallet, or paying electricity bills—plus test real 2026 profitability calculators and ASIC/GPU benchmarks risk-free.
+          </p>
+        </div>
+
         {/* Slogan in Selected Language */}
         <div className="mb-4">
           <p className="text-sm sm:text-base font-semibold text-[#00d4ff] flex items-center justify-center gap-2">

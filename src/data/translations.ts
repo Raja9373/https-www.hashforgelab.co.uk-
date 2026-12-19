@@ -26,9 +26,9 @@ export interface LocaleCopy {
 
 export const LOCALE_COPY: Record<string, LocaleCopy> = {
   en: {
-    pageTitle: 'HashForge Lab — Free Crypto Mining Profitability Calculator & Hashrate Lab',
+    pageTitle: 'Free Miner & Crypto Mining Lab (2026) | Simulate BTC, ETH & SOL – HashForge Lab',
     metaDescription:
-      'Free crypto mining profitability calculators (BTC, KAS, LTC+DOGE, XMR), hashrate converter, solo block odds, and ASIC/GPU hardware benchmarks with UK, US & EU electricity presets.',
+      'Launch the 2026 free miner & browser-based mining lab at HashForge Lab. Simulate BTC, ETH, SOL & 12+ coins with 0W hardware load, no wallet, and free ASIC/GPU calculators.',
     networkBadge: 'FREE MINING LAB · 2026 STATIC BASELINES · 42 LANGUAGES',
     heroTitlePrefix: 'Free Crypto Mining Profitability Calculator &',
     heroTitleHighlight: 'Hashrate Lab',

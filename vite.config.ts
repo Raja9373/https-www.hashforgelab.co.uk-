@@ -7,6 +7,7 @@ import {LANGUAGES} from './src/data/languages';
 import {getLocaleCopy} from './src/data/translations';
 import {CALCULATOR_PAGES} from './src/data/calculators';
 import {HARDWARE_BENCHMARKS} from './src/data/hardware';
+import {HOMEPAGE_SEO, MINING_LAB_FAQS, TRENDING_MINING_LINKS} from './src/data/miningLabSeo';
 
 const ORIGIN = 'https://www.hashforgelab.co.uk';
 const BASE_URL = `${ORIGIN}/`;
@@ -136,9 +137,19 @@ function injectStaticSeo(
   // Replace generic homepage JSON-LD with tailored SoftwareApplication + FAQPage + BreadcrumbList JSON-LD on programmatic pages
   if (opts.customJsonLd) {
     const ldJsonStr = JSON.stringify(opts.customJsonLd);
+    html = html
+      .replace(
+        /<script\s+id="mining-lab-faq-jsonld"\s+type="application\/ld\+json">[\s\S]*?<\/script>\s*/i,
+        '',
+      )
+      .replace(
+        /<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/i,
+        `<script id="route-jsonld" type="application/ld+json">${ldJsonStr}</script>`,
+      );
+  } else if (opts.stripHreflangs) {
     html = html.replace(
-      /<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/i,
-      `<script id="route-jsonld" type="application/ld+json">${ldJsonStr}</script>`,
+      /<script\s+id="mining-lab-faq-jsonld"\s+type="application\/ld\+json">[\s\S]*?<\/script>\s*/i,
+      '',
     );
   }
 
@@ -209,17 +220,29 @@ function seoPrerenderPlugin(): Plugin {
         (h) => `<li><a href="${escapeHtml(h.path)}">${escapeHtml(h.name)} Benchmark (${escapeHtml(h.hashrate + ' ' + h.hashrateUnit)})</a> — ${escapeHtml(h.directoryDescription)}</li>`,
       ).join('');
 
+      const trendingHtml = TRENDING_MINING_LINKS.map(
+        (link) =>
+          `<li><a href="${escapeHtml(link.href)}">${escapeHtml(link.label)}</a></li>`,
+      ).join('');
+      const faqHtml = MINING_LAB_FAQS.map(
+        (item) =>
+          `<article><h3>${escapeHtml(item.question)}</h3><p>${escapeHtml(item.answer)}</p></article>`,
+      ).join('');
+
       const rootHtml = injectStaticSeo(rawIndexHtml, {
         langAttr: 'en',
-        canonicalUrl: BASE_URL,
-        title: enCopy.pageTitle,
-        description: enCopy.metaDescription,
+        canonicalUrl: HOMEPAGE_SEO.canonical,
+        title: HOMEPAGE_SEO.title,
+        description: HOMEPAGE_SEO.description,
         prerenderBodyHtml: [
           `<main style="max-width:1040px;margin:0 auto;padding:32px 16px;font-family:Inter,sans-serif;color:#e5e7eb">`,
           `<h1>${escapeHtml(enCopy.heroTitlePrefix)} ${escapeHtml(enCopy.heroTitleHighlight)}</h1>`,
+          `<div class="quick-answer-box" role="region" aria-label="Quick Answer"><p><strong>Quick Answer:</strong> ${escapeHtml(HOMEPAGE_SEO.quickAnswer.replace(/^Quick Answer:\s*/, ''))}</p></div>`,
           `<p>${escapeHtml(enCopy.heroDescription)}</p>`,
+          `<aside class="trending-block" aria-label="Trending in Mining Lab"><h2>Trending in Mining Lab</h2><ul>${trendingHtml}</ul></aside>`,
           `<section><h2>Core Interactive Crypto Mining Calculators</h2><ul>${calcDirLinks}</ul></section>`,
           `<section><h2>ASIC, Home Miner, GPU &amp; CPU Hardware Benchmarks</h2><ul>${hwDirLinks}</ul></section>`,
+          `<section id="mining-lab-faq" class="faq-section"><h2>${escapeHtml(HOMEPAGE_SEO.faqHeading)}</h2>${faqHtml}</section>`,
           `</main>`,
         ].join(''),
       });

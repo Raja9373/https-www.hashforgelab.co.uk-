@@ -21,6 +21,9 @@ import { Footer } from './components/Footer';
 import { ProgrammaticHubDirectory } from './components/ProgrammaticHubDirectory';
 import { CalculatorPageView } from './components/CalculatorPageView';
 import { HardwareBenchmarkView } from './components/HardwareBenchmarkView';
+import { TrendingMiningBlock } from './components/TrendingMiningBlock';
+import { MiningLabFaq } from './components/MiningLabFaq';
+import { MINING_LAB_FAQS } from './data/miningLabSeo';
 import { LANGUAGES, Language } from './data/languages';
 import { getLocaleCopy } from './data/translations';
 import { CALCULATOR_BY_SLUG, CalculatorPageConfig } from './data/calculators';
@@ -312,7 +315,11 @@ export default function App() {
 
       // Update or remove route-specific SoftwareApplication + FAQPage JSON-LD
       const existingRouteLd = document.getElementById('route-jsonld');
+      const homeFaqLd = document.getElementById('mining-lab-faq-jsonld');
       if (routeJsonLd) {
+        if (homeFaqLd) {
+          homeFaqLd.remove();
+        }
         const scriptEl = existingRouteLd ?? document.createElement('script');
         scriptEl.id = 'route-jsonld';
         scriptEl.setAttribute('type', 'application/ld+json');
@@ -320,8 +327,28 @@ export default function App() {
         if (!existingRouteLd) {
           document.head.appendChild(scriptEl);
         }
-      } else if (existingRouteLd) {
-        existingRouteLd.remove();
+      } else {
+        if (existingRouteLd) {
+          existingRouteLd.remove();
+        }
+        if (!homeFaqLd && activeRoute.type === 'home' && !activeSectionParam) {
+          const faqScript = document.createElement('script');
+          faqScript.id = 'mining-lab-faq-jsonld';
+          faqScript.setAttribute('type', 'application/ld+json');
+          faqScript.textContent = JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: MINING_LAB_FAQS.map((item) => ({
+              '@type': 'Question',
+              name: item.question,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: item.answer
+              }
+            }))
+          });
+          document.head.appendChild(faqScript);
+        }
       }
     } catch {
       // ignore
@@ -375,6 +402,35 @@ export default function App() {
       el?.scrollIntoView({ behavior: 'smooth' });
     }
   };
+
+  const handleNavigateSectionQuery = useCallback((section: string) => {
+    const sectionToDomId: Record<string, string> = {
+      calculator: 'mining-calculator',
+      algorithms: 'algorithm-research-hub',
+      guides: 'authority-guides',
+      predictions: 'crypto-minute-predictions',
+      faq: 'faq-knowledge-base',
+      'editorial-policy': 'trust-governance-center'
+    };
+    setCurrentPath('/');
+    setIsMiningView(false);
+    setActiveSectionParam(section);
+    if (section === 'editorial-policy') {
+      setActiveTrustTab('editorial');
+    }
+    try {
+      const targetUrl = `${window.location.origin}/?section=${encodeURIComponent(section)}`;
+      window.history.pushState({}, '', targetUrl);
+    } catch {
+      // ignore
+    }
+    const domId = sectionToDomId[section];
+    if (domId) {
+      setTimeout(() => {
+        document.getElementById(domId)?.scrollIntoView({ behavior: 'smooth' });
+      }, 120);
+    }
+  }, []);
 
   return (
     <div className="min-h-screen bg-[#060a14] text-white flex flex-col selection:bg-[#00ff88] selection:text-black">
@@ -564,6 +620,12 @@ export default function App() {
               totalMinedUsd={totalMinedUsd}
             />
 
+            {/* Trending in Mining Lab Internal Links */}
+            <TrendingMiningBlock
+              onNavigatePath={handleNavigatePath}
+              onNavigateSectionQuery={handleNavigateSectionQuery}
+            />
+
             {/* Prominent Crawlable Programmatic Calculators & Hardware Benchmarks Directory */}
             <ProgrammaticHubDirectory onNavigatePath={handleNavigatePath} />
 
@@ -636,6 +698,9 @@ export default function App() {
             <div id="hardware-health" className="max-w-5xl mx-auto px-4 sm:px-6 mb-12">
               <VirtualHardwareHealth isMining={false} />
             </div>
+
+            {/* Free Miner & Mining Lab FAQ (2026) — Matches FAQPage JSON-LD word-for-word */}
+            <MiningLabFaq />
 
             {/* AEO Structured FAQ Knowledge Base */}
             <EducationalFaq currentLang={currentLang} />

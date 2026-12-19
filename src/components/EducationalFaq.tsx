@@ -154,8 +154,6 @@ export const EducationalFaq: React.FC<EducationalFaqProps> = ({ currentLang = LA
       id="faq-knowledge-base" 
       aria-label="Frequently Asked Questions and Knowledge Base"
       className="py-14 px-4 sm:px-6 max-w-4xl mx-auto"
-      itemScope 
-      itemType="https://schema.org/FAQPage"
     >
       <div className="text-center mb-8">
         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono text-[#00ff88] bg-[#00ff88]/10 border border-[#00ff88]/30 mb-2">
@@ -169,16 +167,13 @@ export const EducationalFaq: React.FC<EducationalFaqProps> = ({ currentLang = LA
         </p>
       </div>
 
-      {/* Semantic Microdata FAQ Accordion */}
+      {/* Semantic FAQ Accordion */}
       <div className="space-y-3 mb-12">
         {faqs.map((faq, index) => {
           const isOpen = openIndex === index;
           return (
             <article
               key={index}
-              itemScope
-              itemProp="mainEntity"
-              itemType="https://schema.org/Question"
               className="bg-white/[0.04] border border-white/10 rounded-2xl overflow-hidden transition-all"
             >
               <button
@@ -187,7 +182,6 @@ export const EducationalFaq: React.FC<EducationalFaqProps> = ({ currentLang = LA
                 className="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-white/[0.02]"
               >
                 <h3 
-                  itemProp="name" 
                   className="font-orbitron text-sm sm:text-base font-bold text-white pr-2"
                 >
                   {faq.q}
@@ -197,12 +191,9 @@ export const EducationalFaq: React.FC<EducationalFaqProps> = ({ currentLang = LA
 
               {isOpen && (
                 <div 
-                  itemScope 
-                  itemProp="acceptedAnswer" 
-                  itemType="https://schema.org/Answer"
                   className="px-4 sm:px-5 pb-5 text-xs sm:text-sm text-gray-300 leading-relaxed border-t border-white/5 pt-3"
                 >
-                  <p itemProp="text">{faq.a}</p>
+                  <p>{faq.a}</p>
                 </div>
               )}
             </article>
