@@ -15,6 +15,19 @@
       }
     },
     {
+      "src": "^/$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang"
+        }
+      ],
+      "headers": {
+        "X-Robots-Tag": "noindex, follow"
+      },
+      "continue": true
+    },
+    {
       "src": "^/(sitemap|sitemap-index|sitemap-guides)\\.xml$",
       "headers": {
         "X-Robots-Tag": "noindex, follow",
@@ -37,17 +50,12 @@
     { "src": "^/hardware/bitaxe-gamma/?$", "dest": "/hardware/bitaxe-gamma.html" },
     { "src": "^/hardware/nvidia-rtx-4090/?$", "dest": "/hardware/nvidia-rtx-4090.html" },
     { "src": "^/hardware/amd-ryzen-9-7950x/?$", "dest": "/hardware/amd-ryzen-9-7950x.html" },
-    {
-      "src": "^/$",
-      "has": [
-        {
-          "type": "query",
-          "key": "section",
-          "value": "guides"
-        }
-      ],
-      "dest": "/sections/guides.html"
-    },
+    { "src": "^/$", "has": [{ "type": "query", "key": "section", "value": "calculator" }], "dest": "/sections/calculator.html" },
+    { "src": "^/$", "has": [{ "type": "query", "key": "section", "value": "algorithms" }], "dest": "/sections/algorithms.html" },
+    { "src": "^/$", "has": [{ "type": "query", "key": "section", "value": "guides" }], "dest": "/sections/guides.html" },
+    { "src": "^/$", "has": [{ "type": "query", "key": "section", "value": "predictions" }], "dest": "/sections/predictions.html" },
+    { "src": "^/$", "has": [{ "type": "query", "key": "section", "value": "faq" }], "dest": "/sections/faq.html" },
+    { "src": "^/$", "has": [{ "type": "query", "key": "section", "value": "editorial-policy" }], "dest": "/sections/editorial-policy.html" },
     { "handle": "filesystem" },
     { "src": "/(.*)", "dest": "/index.html" }
   ]

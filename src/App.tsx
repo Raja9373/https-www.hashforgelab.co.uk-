@@ -102,8 +102,16 @@ export default function App() {
     try {
       const params = new URLSearchParams(window.location.search);
       const langParam = params.get('lang');
-      if (langParam) {
-        const matched = LANGUAGES.find((l) => l.code.toLowerCase() === langParam.toLowerCase());
+      const storedLang = (() => {
+        try {
+          return localStorage.getItem('hashforge_lang');
+        } catch {
+          return null;
+        }
+      })();
+      const resolvedLangCode = langParam || storedLang;
+      if (resolvedLangCode) {
+        const matched = LANGUAGES.find((l) => l.code.toLowerCase() === resolvedLangCode.toLowerCase());
         if (matched) {
           setCurrentLang(matched);
         }
@@ -139,17 +147,16 @@ export default function App() {
     }
   }, []);
 
-  // Unified handler to switch language & sync URL query parameter
+  // Unified handler to switch language via localStorage without creating ?lang= duplicate URLs
   const handleSelectLanguage = (lang: Language) => {
     setCurrentLang(lang);
     setActiveSectionParam(null);
     setCurrentPath('/');
     try {
-      const url = new URL(window.location.origin + '/');
-      if (lang.code !== 'en') {
-        url.searchParams.set('lang', lang.code);
+      localStorage.setItem('hashforge_lang', lang.code);
+      if (window.location.search || window.location.pathname !== '/') {
+        window.history.replaceState({}, '', `${window.location.origin}/`);
       }
-      window.history.replaceState({}, '', url.toString());
     } catch {
       // ignore
     }
@@ -285,8 +292,6 @@ export default function App() {
         pageTitle = sectionMetaMap[activeSectionParam].title;
         pageDesc = sectionMetaMap[activeSectionParam].desc;
         canonicalHref = `${CANONICAL_ORIGIN}/?section=${activeSectionParam}`;
-      } else if (currentLang.code !== 'en') {
-        canonicalHref = `${CANONICAL_ORIGIN}/?lang=${currentLang.code}`;
       }
 
       document.title = pageTitle;

@@ -399,43 +399,7 @@ function seoPrerenderPlugin(): Plugin {
         fs.writeFileSync(path.join(hwDir, `${hw.slug}.html`), html, 'utf-8');
       }
 
-      // 4. Generate 41 static pre-rendered locale HTML files in dist/locales/{code}.html
-      const localesDir = path.join(distDir, 'locales');
-      fs.mkdirSync(localesDir, {recursive: true});
-
-      for (const lang of LANGUAGES) {
-        if (lang.code === 'en') continue;
-        const copy = getLocaleCopy(lang.code, lang.nativeName, lang.slogan);
-        const bcp47 = lang.code === 'ng' ? 'en-NG' : lang.code;
-        const canonicalUrl = `${BASE_URL}?lang=${encodeURIComponent(lang.code)}`;
-
-        const bodyShell = [
-          `<main style="max-width:960px;margin:0 auto;padding:32px 16px;font-family:Inter,sans-serif;color:#e5e7eb">`,
-          `<p>${escapeHtml(copy.networkBadge)}</p>`,
-          `<h1>${escapeHtml(copy.heroTitlePrefix)} ${escapeHtml(copy.heroTitleHighlight)}</h1>`,
-          `<p>${escapeHtml(lang.slogan)}</p>`,
-          `<p>${escapeHtml(copy.heroDescription)}</p>`,
-          `<section><h2>${escapeHtml(copy.feat1Title)}</h2><p>${escapeHtml(copy.feat1Desc)}</p></section>`,
-          `<section><h2>${escapeHtml(copy.feat2Title)}</h2><p>${escapeHtml(copy.feat2Desc)}</p></section>`,
-          `<section><h2>${escapeHtml(copy.feat3Title)}</h2><p>${escapeHtml(copy.feat3Desc)}</p></section>`,
-          `<section><h2>${escapeHtml(copy.feat4Title)}</h2><p>${escapeHtml(copy.feat4Desc)}</p></section>`,
-          `<section><h2>${escapeHtml(copy.faqTitle)}</h2><p>${escapeHtml(copy.faqSubtitle)}</p></section>`,
-          `</main>`,
-        ].join('');
-
-        const localizedHtml = injectStaticSeo(rawIndexHtml, {
-          langAttr: bcp47,
-          isRtl: RTL_LANGS.has(lang.code),
-          canonicalUrl,
-          title: copy.pageTitle,
-          description: copy.metaDescription,
-          prerenderBodyHtml: bodyShell,
-        });
-
-        fs.writeFileSync(path.join(localesDir, `${lang.code}.html`), localizedHtml, 'utf-8');
-      }
-
-      // 5. Generate 6 static pre-rendered section HTML files in dist/sections/{slug}.html
+      // 4. Generate 6 static pre-rendered section HTML files in dist/sections/{slug}.html
       const sectionsDir = path.join(distDir, 'sections');
       fs.mkdirSync(sectionsDir, {recursive: true});
 

@@ -185,16 +185,6 @@ export const Footer: React.FC<FooterProps> = ({
                   Contact Research Desk
                 </a>
               </li>
-              <li>
-                <a
-                  href="/sitemap-index.xml"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-white font-mono text-[11px]"
-                >
-                  XML Sitemap Index ↗
-                </a>
-              </li>
             </ul>
           </div>
         </div>

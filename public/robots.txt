@@ -38,5 +38,3 @@ Allow: /
 
 Host: https://www.hashforgelab.co.uk
 Sitemap: https://www.hashforgelab.co.uk/sitemap-index.xml
-Sitemap: https://www.hashforgelab.co.uk/sitemap.xml
-Sitemap: https://www.hashforgelab.co.uk/sitemap-guides.xml
