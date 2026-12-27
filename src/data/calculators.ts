@@ -90,6 +90,7 @@ export interface CalculatorPageConfig {
   title: string;
   metaDescription: string;
   h1: string;
+  quickAnswer?: string;
   shortName: string;
   directoryDescription: string;
   category: string;
@@ -132,11 +133,13 @@ export const CALCULATOR_PAGES: CalculatorPageConfig[] = [
   {
     slug: 'bitcoin-mining-profitability',
     path: '/calculators/bitcoin-mining-profitability',
-    title: 'Free Bitcoin (BTC) Mining Profitability Calculator (2026 Network Difficulty)',
+    title: 'Bitcoin Mining Calculator UK (2026): £0.24/kWh Profit Verdict & 3.125 BTC Math',
     metaDescription:
-      'Calculate Bitcoin (BTC) mining daily profit, electricity cost, and break-even kWh tariff using 2026 post-halving 3.125 BTC block rewards and SHA-256 difficulty.',
-    h1: 'Bitcoin (BTC) Mining Profitability Calculator',
-    shortName: 'Bitcoin (BTC) Profitability Calculator',
+      '2026 Bitcoin mining calculator UK: compare daily SHA-256 profit at £0.24/kWh UK, $0.12 US, €0.30 EU & $0.06 hosting using 820 EH/s / 114.2 T difficulty and 3.125 BTC rewards.',
+    h1: 'Bitcoin Mining Calculator UK (2026)',
+    quickAnswer:
+      'Quick Answer: No—standard home Bitcoin mining is usually unprofitable in the UK in 2026 at £0.24/kWh (~$0.305/kWh). At 820 EH/s difficulty and 3.125 BTC block rewards, an Antminer S21 Pro (234 TH/s, 3,510 W) burns about £20.22/day in power. Switch the preset to $0.06/kWh hosting or solar power to compare real break-even profit.',
+    shortName: 'Bitcoin Mining Calculator UK',
     directoryDescription: 'SHA-256 daily BTC revenue, 2026 difficulty baseline, power draw & break-even $/kWh.',
     category: 'SHA-256 Profitability',
     algorithm: 'SHA-256',

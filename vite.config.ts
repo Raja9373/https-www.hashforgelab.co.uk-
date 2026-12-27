@@ -164,6 +164,7 @@ function injectStaticSeo(
 
 function buildProgrammaticBodyShell(opts: {
   h1: string;
+  quickAnswer?: string;
   description: string;
   metaLine: string;
   specs: Array<[string, string]>;
@@ -185,12 +186,16 @@ function buildProgrammaticBodyShell(opts: {
   const linksHtml = opts.relatedLinks
     .map((l) => `<li><a href="${escapeHtml(l.href)}">${escapeHtml(l.label)}</a></li>`)
     .join('');
+  const quickAnswerHtml = opts.quickAnswer
+    ? `<div class="quick-answer-box" role="region" aria-label="Quick Answer"><p><strong>Quick Answer:</strong> ${escapeHtml(opts.quickAnswer.replace(/^Quick Answer:\s*/, ''))}</p></div>`
+    : '';
 
   return [
     `<main style="max-width:1040px;margin:0 auto;padding:32px 16px;font-family:Inter,sans-serif;color:#e5e7eb">`,
     `<nav aria-label="Breadcrumb"><a href="/">HashForge Lab</a> &rsaquo; <span>${escapeHtml(opts.h1)}</span></nav>`,
     `<p>${escapeHtml(opts.metaLine)}</p>`,
     `<h1>${escapeHtml(opts.h1)}</h1>`,
+    quickAnswerHtml,
     `<p>${escapeHtml(opts.description)}</p>`,
     `<section><h2>Baseline Specifications</h2><ul>${specsHtml}</ul></section>`,
     `<section><h2>How Profitability Is Calculated</h2><p>${escapeHtml(opts.formulaSummary)}</p><pre>${escapeHtml(opts.formulaEquation)}</pre><p>${escapeHtml(opts.riskNote)}</p></section>`,
@@ -293,6 +298,7 @@ function seoPrerenderPlugin(): Plugin {
 
         const bodyHtml = buildProgrammaticBodyShell({
           h1: calc.h1,
+          quickAnswer: calc.quickAnswer,
           description: calc.metaDescription,
           metaLine: `${calc.category} · ${calc.algorithm} · ${calc.baselineUpdated}`,
           specs: [

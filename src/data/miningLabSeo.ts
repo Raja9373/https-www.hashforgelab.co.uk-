@@ -1,11 +1,11 @@
 export const HOMEPAGE_SEO = {
-  title: 'Free Miner & Crypto Mining Lab (2026) | Simulate BTC, ETH & SOL – HashForge Lab',
+  title: 'Free Miner & Mining Lab (2026) — 0W Online Simulator & UK BTC Calculator',
   description:
-    'Launch the 2026 free miner & browser-based mining lab at HashForge Lab. Simulate BTC, ETH, SOL & 12+ coins with 0W hardware load, no wallet, and free ASIC/GPU calculators.',
+    'Launch our free miner & 0W mining lab (2026): simulate BTC, ETH & SOL online with no wallet, plus a free Bitcoin mining calculator UK (£0.24/kWh vs $0.06 hosting verdict).',
   canonical: 'https://www.hashforgelab.co.uk/',
   quickAnswer:
-    'Quick Answer: HashForge Lab is a 100% free, 0W browser-based crypto mining lab and simulator. You can run a free miner for Bitcoin (BTC), Ethereum (ETH), Solana (SOL), and 12+ altcoins without buying hardware, connecting a wallet, or paying electricity bills—plus test real 2026 profitability calculators and ASIC/GPU benchmarks risk-free.',
-  faqHeading: 'Free Miner & Mining Lab FAQ (2026)',
+    'Quick Answer: Yes—HashForge Lab is a 100% free miner and 0W browser-based mining lab for 2026 (бесплатный онлайн майнинг). Simulate Bitcoin (BTC), Ethereum (ETH), and Solana (SOL) with no hardware, wallet, or electricity bill, or check our UK Bitcoin mining calculator to compare £0.24/kWh home power versus $0.06/kWh commercial hosting instantly.',
+  faqHeading: 'Free Miner, Mining Lab & UK Bitcoin Calculator FAQ (2026)',
 } as const;
 
 export interface MiningLabFaqItem {
@@ -15,19 +15,19 @@ export interface MiningLabFaqItem {
 
 export const MINING_LAB_FAQS: MiningLabFaqItem[] = [
   {
-    question: 'How does the HashForge Lab free miner work without hardware?',
+    question: 'Is this a free miner and online mining lab with no hardware required?',
     answer:
-      'HashForge Lab runs a 0W browser-based simulation that mimics real proof-of-work and proof-of-stake mining dashboards without using your CPU or GPU. You can mine BTC, ETH, SOL, and 12+ coins for educational practice with zero investment, no wallet required, and zero electricity cost.',
+      'Yes. HashForge Lab is a 100% free miner and 0W browser mining lab (бесплатный онлайн майнинг) that lets you simulate Bitcoin (BTC), Ethereum (ETH), Solana (SOL), and 12+ altcoins online. It requires zero GPU or CPU load, no wallet connection, no downloads, and zero electricity bills.',
   },
   {
-    question: 'What tools are included inside the HashForge mining lab?',
+    question: 'Is Bitcoin mining profitable in the UK at £0.24/kWh in 2026?',
     answer:
-      'Beyond the free miner simulator, the mining lab includes a crypto profitability calculator (SHA-256, Scrypt, RandomX, and Kaspa), a UK/US/EU electricity break-even kWh calculator, a solo mining block-odds calculator, and 2026 hardware benchmarks for rigs like the Antminer S21 Pro, WhatsMiner M60S, RTX 4090, and Ryzen 9 7950X.',
+      'For most home setups in 2026, no. Using our Bitcoin mining calculator UK preset (£0.24/kWh ≈ $0.305/kWh) at 820 EH/s network hashrate and 3.125 BTC block rewards, an Antminer S21 Pro (234 TH/s, 3,510 W) costs roughly £20.22/day in electricity—exceeding daily BTC revenue unless you use surplus solar or ~$0.06/kWh hosting.',
   },
   {
-    question: 'Is the free crypto miner safe and does it pay real money?',
+    question: 'What tools are inside the 2026 HashForge mining lab besides the free miner?',
     answer:
-      'Yes, it is completely safe because it operates strictly as an educational simulation with 0% hardware load and no downloads or wallet connections. Because no real cryptocurrency is mined or staked, simulated balances are for learning, testing strategies, and comparing rig performance only.',
+      'Beyond the free online mining simulator, the lab includes 7 calculators—Bitcoin profitability, UK/US/EU electricity break-even kWh, Kaspa, Litecoin + Dogecoin merge mining, Monero CPU, hashrate converter, and solo block odds—plus 8 hardware benchmarks including the Antminer S21 Pro, S21 XP, WhatsMiner M60S, Bitaxe Gamma, RTX 4090, and Ryzen 9 7950X.',
   },
 ];
 
@@ -42,22 +42,22 @@ export interface TrendingMiningLink {
 export const TRENDING_MINING_LINKS: TrendingMiningLink[] = [
   {
     href: 'https://www.hashforgelab.co.uk/',
-    label: 'Free Crypto Miner Simulator (BTC, ETH, SOL)',
-    meta: '0W browser lab · no wallet',
+    label: 'Free Miner & 0W Online Mining Lab (BTC, ETH, SOL)',
+    meta: 'бесплатный онлайн майнинг · 0W',
     routeType: 'home',
     target: '/',
   },
   {
-    href: 'https://www.hashforgelab.co.uk/?section=guides',
-    label: '2026 Mining Profitability & Break-Even kWh Calculator',
-    meta: 'Guides & kWh economics',
-    routeType: 'section',
-    target: 'guides',
+    href: 'https://www.hashforgelab.co.uk/calculators/bitcoin-mining-profitability',
+    label: 'Bitcoin Mining Calculator UK (2026 £0.24/kWh Verdict)',
+    meta: '820 EH/s · 3.125 BTC math',
+    routeType: 'path',
+    target: '/calculators/bitcoin-mining-profitability',
   },
   {
     href: 'https://www.hashforgelab.co.uk/hardware/whatsminer-m60s',
-    label: 'WhatsMiner M60S Benchmark (186 TH/s)',
-    meta: '3,441 W · 18.5 J/TH ASIC',
+    label: 'WhatsMiner M60S Benchmark (186 TH/s · 3,441 W)',
+    meta: '18.5 J/TH ASIC ROI',
     routeType: 'path',
     target: '/hardware/whatsminer-m60s',
   },

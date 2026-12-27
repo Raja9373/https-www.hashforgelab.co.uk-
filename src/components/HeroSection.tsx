@@ -2,6 +2,7 @@ import React from 'react';
 import { Play, ShieldCheck, Cpu, Flame, CheckCircle, Globe2 } from 'lucide-react';
 import { Language, LANGUAGES } from '../data/languages';
 import { getLocaleCopy } from '../data/translations';
+import { HOMEPAGE_SEO } from '../data/miningLabSeo';
 
 interface HeroSectionProps {
   currentLang: Language;
@@ -48,7 +49,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         {/* Quick Answer Box (Directly below H1) */}
         <div className="quick-answer-box" role="region" aria-label="Quick Answer">
           <p>
-            <strong>Quick Answer:</strong> HashForge Lab is a 100% free, 0W browser-based crypto mining lab and simulator. You can run a free miner for Bitcoin (BTC), Ethereum (ETH), Solana (SOL), and 12+ altcoins without buying hardware, connecting a wallet, or paying electricity bills—plus test real 2026 profitability calculators and ASIC/GPU benchmarks risk-free.
+            <strong>Quick Answer:</strong>{' '}
+            {HOMEPAGE_SEO.quickAnswer.replace(/^Quick Answer:\s*/, '')}
           </p>
         </div>
 

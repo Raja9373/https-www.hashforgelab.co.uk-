@@ -999,6 +999,14 @@ export const CalculatorPageView: React.FC<CalculatorPageViewProps> = ({
         <h1 className="font-orbitron font-extrabold text-2xl sm:text-4xl text-white leading-tight mb-3 text-balance">
           {config.h1}
         </h1>
+        {config.quickAnswer && (
+          <div className="quick-answer-box !mx-0 !max-w-3xl !mb-4" role="region" aria-label="Quick Answer">
+            <p>
+              <strong>Quick Answer:</strong>{' '}
+              {config.quickAnswer.replace(/^Quick Answer:\s*/, '')}
+            </p>
+          </div>
+        )}
         <p className="text-sm sm:text-base text-gray-300 max-w-3xl leading-relaxed">
           {config.metaDescription}
         </p>

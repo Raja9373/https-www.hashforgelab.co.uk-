@@ -26,9 +26,9 @@ export interface LocaleCopy {
 
 export const LOCALE_COPY: Record<string, LocaleCopy> = {
   en: {
-    pageTitle: 'Free Miner & Crypto Mining Lab (2026) | Simulate BTC, ETH & SOL – HashForge Lab',
+    pageTitle: 'Free Miner & Mining Lab (2026) — 0W Online Simulator & UK BTC Calculator',
     metaDescription:
-      'Launch the 2026 free miner & browser-based mining lab at HashForge Lab. Simulate BTC, ETH, SOL & 12+ coins with 0W hardware load, no wallet, and free ASIC/GPU calculators.',
+      'Launch our free miner & 0W mining lab (2026): simulate BTC, ETH & SOL online with no wallet, plus a free Bitcoin mining calculator UK (£0.24/kWh vs $0.06 hosting verdict).',
     networkBadge: 'FREE MINING LAB · 2026 STATIC BASELINES · 42 LANGUAGES',
     heroTitlePrefix: 'Free Crypto Mining Profitability Calculator &',
     heroTitleHighlight: 'Hashrate Lab',
@@ -242,9 +242,9 @@ export const LOCALE_COPY: Record<string, LocaleCopy> = {
     faqSubtitle: 'Verifizierte Antworten zu Browser-Sicherheit, SHA-256-Algorithmen und Energiekosten.'
   },
   ru: {
-    pageTitle: 'Hashforge Lab – Бесплатный симулятор майнинга криптовалют | BTC ETH SOL',
+    pageTitle: 'Бесплатный онлайн майнинг (2026) — Симулятор BTC, ETH и SOL | HashForge Lab',
     metaDescription:
-      'Ведущий бесплатный браузерный симулятор майнинга. Изучайте майнинг Bitcoin, Ethereum и Solana без нагрузки на видеокарту и без счетов за электричество.',
+      'Запустите бесплатный онлайн майнинг без видеокарты и вложений (0 Вт). Симулятор Bitcoin, Ethereum и Solana прямо в браузере плюс калькулятор доходности ASIC 2026.',
     networkBadge: 'СЕТЬ АКТИВНА · ПОДКЛЮЧЕНО 180+ СТРАН',
     heroTitlePrefix: 'Самая передовая в мире',
     heroTitleHighlight: 'БЕСПЛАТНАЯ майнинг-лаборатория',
