@@ -118,8 +118,8 @@ export const EducationalFaq: React.FC<EducationalFaqProps> = ({ currentLang = LA
       a: 'No! No cryptocurrency wallet, private key, registration, KYC, or credit card investment is ever required. You can start mining immediately in your browser for free.'
     },
     {
-      q: 'What is the minimum withdrawal amount, and how can I withdraw my earnings?',
-      a: 'The minimum withdrawal amount is $10. Once your eligible balance reaches $10 or more, you will be prompted to provide your PayPal account details or Google Pay payment information, such as an eligible UPI ID or QR code where supported. After your payment details are verified, your withdrawal request will be processed according to the applicable payment terms.'
+      q: 'Does the free crypto miner pay real money or have withdrawals?',
+      a: 'No. HashForge Lab is strictly a 0W educational browser simulation. No real cryptocurrency is mined or staked, there are no real-money withdrawals, and no wallet connection or deposit is ever required. Simulated balances are for learning Proof-of-Work mechanics and comparing hardware performance only.'
     },
     {
       q: 'Which cryptocurrencies can I simulate mining here?',

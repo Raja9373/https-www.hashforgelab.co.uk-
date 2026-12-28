@@ -8,16 +8,12 @@ interface HeroSectionProps {
   currentLang: Language;
   onSelectLang: (lang: Language) => void;
   onStartMining: () => void;
-  onlineMiners: number;
-  totalMinedUsd: number;
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   currentLang,
   onSelectLang,
-  onStartMining,
-  onlineMiners,
-  totalMinedUsd
+  onStartMining
 }) => {
   const copy = getLocaleCopy(currentLang.code, currentLang.nativeName, currentLang.slogan);
 
@@ -113,28 +109,27 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
         </div>
 
-        {/* Live Network Statistics */}
+        {/* Verified Platform Highlights (No Synthetic Counters) */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto mb-8">
           <div className="bg-white/[0.05] border border-white/10 hover:border-[#00ff88]/30 rounded-2xl p-5 backdrop-blur-lg transition-all">
-            <span className="font-orbitron font-extrabold text-2xl sm:text-3xl text-[#00ff88] block mb-1">
-              {onlineMiners.toLocaleString()}
+            <span className="font-orbitron font-extrabold text-2xl sm:text-3xl text-[#00ff88] block mb-1 tabular-nums">
+              7 Tools
             </span>
-            <span className="text-xs text-gray-400 font-medium">{copy.statsMiners}</span>
+            <span className="text-xs text-gray-400 font-medium">Client-Side Mining Calculators</span>
           </div>
 
           <div className="bg-white/[0.05] border border-white/10 hover:border-[#00d4ff]/30 rounded-2xl p-5 backdrop-blur-lg transition-all">
-            <span className="font-orbitron font-extrabold text-2xl sm:text-3xl text-[#00d4ff] block mb-1">
-              ${(totalMinedUsd + 4200000).toLocaleString(undefined, { maximumFractionDigits: 0 })}+
+            <span className="font-orbitron font-extrabold text-2xl sm:text-3xl text-[#00d4ff] block mb-1 tabular-nums">
+              8 Rigs
             </span>
-            <span className="text-xs text-gray-400 font-medium">{copy.statsMined}</span>
+            <span className="text-xs text-gray-400 font-medium">2026 ASIC, GPU &amp; CPU Benchmarks</span>
           </div>
 
           <div className="bg-white/[0.05] border border-white/10 hover:border-[#8a2be2]/30 rounded-2xl p-5 backdrop-blur-lg transition-all">
-            <span className="font-orbitron font-extrabold text-2xl sm:text-3xl text-white flex items-center justify-center gap-2 mb-1">
-              <span className="w-3 h-3 rounded-full bg-[#00ff88] animate-ping" />
-              LIVE
+            <span className="font-orbitron font-extrabold text-2xl sm:text-3xl text-white block mb-1 tabular-nums">
+              0 Watts
             </span>
-            <span className="text-xs text-gray-400 font-medium">{copy.statsPool}</span>
+            <span className="text-xs text-gray-400 font-medium">Browser Simulation · No Hardware Load</span>
           </div>
         </div>
 
@@ -200,39 +195,27 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
         </div>
 
-        {/* Contextual Internal Linking & Multilingual Search Discovery Bar */}
-        <div className="p-4 sm:p-5 rounded-2xl bg-[#00ff88]/[0.04] border border-dashed border-[#00ff88]/30 max-w-4xl mx-auto text-xs text-gray-400 text-left leading-relaxed space-y-3">
+        {/* Clean Contextual Internal Navigation Bar */}
+        <div className="p-4 sm:p-5 rounded-2xl bg-[#00ff88]/[0.04] border border-dashed border-[#00ff88]/30 max-w-4xl mx-auto text-xs text-gray-300 text-left leading-relaxed">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <strong className="text-white font-mono">
-              Explore Technical Resources &amp; 42-Language Indexing:
+              Jump to Verified Mining Tools &amp; Guides:
             </strong>
             <div className="flex flex-wrap items-center gap-3 font-mono text-[11px]">
-              <a href="#mining-calculator" className="text-[#00ff88] hover:underline">
-                PoW kWh Calculator →
+              <a href="/calculators/bitcoin-mining-profitability" className="text-[#00ff88] hover:underline">
+                UK BTC Calculator →
               </a>
-              <a href="#algorithm-research-hub" className="text-[#00d4ff] hover:underline">
+              <a href="/calculators/mining-electricity-cost" className="text-[#00d4ff] hover:underline">
+                Break-Even kWh →
+              </a>
+              <a href="#algorithm-research-hub" className="text-purple-300 hover:underline">
                 SHA-256 &amp; Algo Specs →
               </a>
-              <a href="#authority-guides" className="text-purple-300 hover:underline">
-                ASIC vs. Sim Guides →
-              </a>
-              <a href="#supported-languages-sitemap" className="text-[#00ff88] hover:underline">
-                All 42 Languages →
+              <a href="#mining-lab-faq" className="text-[#00ff88] hover:underline">
+                2026 FAQ →
               </a>
             </div>
           </div>
-          <p className="text-[11px] text-gray-300 leading-normal">
-            <strong>English:</strong> free crypto mining, bitcoin mining simulator, mine ethereum free online, solana mining simulator, browser mining free, no hardware mining • 
-            <strong className="text-[#00ff88]"> हिन्दी:</strong> फ्री बिटकॉइन माइनिंग, मुफ्त क्रिप्टो माइनिंग सिम्युलेटर, बिना पैसे लगाए बिटकॉइन माइनिंग • 
-            <strong className="text-[#00d4ff]"> Español:</strong> minería de criptomonedas gratis, simulador mineria bitcoin gratis, minar ethereum sin hardware • 
-            <strong className="text-purple-300"> العربية:</strong> تعدين بيتكوين مجاني, محاكي تعدين العملات الرقمية مجانا, تعدين ايثريوم بدون اجهزة • 
-            <strong className="text-yellow-300"> Français:</strong> minage crypto gratuit, simulateur minage bitcoin gratuit • 
-            <strong className="text-orange-300"> Deutsch:</strong> kostenloses krypto mining, bitcoin mining simulator kostenlos • 
-            <strong className="text-pink-300"> Русский:</strong> бесплатный майнинг криптовалют, симулятор майнинга биткоин • 
-            <strong className="text-teal-300"> 日本語:</strong> 無料暗号資産マイニング, ビットコインマイニングシミュレーター • 
-            <strong className="text-emerald-300"> 简体中文:</strong> 免费加密货币挖矿, 免费比特币挖矿模拟器, 无需硬件挖矿 • 
-            <strong className="text-cyan-300"> Türkçe:</strong> ücretsiz kripto madencilik simülatörü.
-          </p>
         </div>
 
       </div>

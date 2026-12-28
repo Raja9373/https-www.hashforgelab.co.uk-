@@ -11,7 +11,6 @@ import {HOMEPAGE_SEO, MINING_LAB_FAQS, TRENDING_MINING_LINKS} from './src/data/m
 
 const ORIGIN = 'https://www.hashforgelab.co.uk';
 const BASE_URL = `${ORIGIN}/`;
-const RTL_LANGS = new Set(['ar', 'ur', 'fa', 'he']);
 
 const SECTION_PAGES: Array<{
   slug: string;

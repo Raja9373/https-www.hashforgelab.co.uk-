@@ -35,6 +35,21 @@
       },
       "continue": true
     },
+    {
+      "src": "^/assets/(.*)$",
+      "headers": {
+        "Cache-Control": "public, max-age=31536000, immutable"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/(.*)$",
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin"
+      },
+      "continue": true
+    },
     { "src": "^/calculators/bitcoin-mining-profitability/?$", "dest": "/calculators/bitcoin-mining-profitability.html" },
     { "src": "^/calculators/kaspa-mining-calculator/?$", "dest": "/calculators/kaspa-mining-calculator.html" },
     { "src": "^/calculators/litecoin-dogecoin-merge-mining/?$", "dest": "/calculators/litecoin-dogecoin-merge-mining.html" },

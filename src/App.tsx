@@ -12,7 +12,6 @@ import { ShareEarnModal } from './components/ShareEarnModal';
 import { AuditStatusModal } from './components/AuditStatusModal';
 import { VirtualHardwareHealth } from './components/VirtualHardwareHealth';
 import { LiveMiningFeed } from './components/LiveMiningFeed';
-import { GlobalMiningPayoutToast } from './components/GlobalMiningPayoutToast';
 import { CryptoMinutePredictions } from './components/CryptoMinutePredictions';
 import { MiningEnergyCalculator } from './components/MiningEnergyCalculator';
 import { ContentAuthorityHub } from './components/ContentAuthorityHub';
@@ -64,8 +63,6 @@ export default function App() {
   const [isShareModalOpen, setIsShareModalOpen] = useState<boolean>(false);
   const [isAuditModalOpen, setIsAuditModalOpen] = useState<boolean>(false);
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
-  const [onlineMiners, setOnlineMiners] = useState<number>(1284902);
-  const [totalMinedUsd] = useState<number>(4200000);
   const [activeTrustTab, setActiveTrustTab] = useState<TrustTabId>('about');
   const [activeSectionParam, setActiveSectionParam] = useState<string | null>(null);
 
@@ -360,14 +357,6 @@ export default function App() {
     }
   }, [activeRoute, currentLang, activeSectionParam]);
 
-  // Fluctuating real-time online miner counter
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setOnlineMiners((prev) => prev + Math.floor(Math.random() * 9 - 4));
-    }, 2800);
-    return () => clearInterval(interval);
-  }, []);
-
   const handleStartMining = () => {
     if (currentPath !== '/') {
       setCurrentPath('/');
@@ -621,8 +610,6 @@ export default function App() {
               currentLang={currentLang}
               onSelectLang={handleSelectLanguage}
               onStartMining={handleStartMining}
-              onlineMiners={onlineMiners}
-              totalMinedUsd={totalMinedUsd}
             />
 
             {/* Trending in Mining Lab Internal Links */}
@@ -651,7 +638,7 @@ export default function App() {
                       </span>
                     </div>
                     <p className="text-[11px] text-gray-400">
-                      Canonical www unified, 15 pre-rendered Calculator &amp; Hardware pages, 42 BCP-47 Hreflangs, SoftwareApplication + FAQPage JSON-LD verified.
+                      Canonical www unified, 16 clean sitemap URLs, 0 ?lang= crawl bloat, Quick Answer boxes, and honest FAQPage JSON-LD verified.
                     </p>
                   </div>
                 </div>
@@ -763,9 +750,6 @@ export default function App() {
         onClose={() => setIsAuditModalOpen(false)}
         activeLanguageCode={currentLang.code}
       />
-
-      {/* Real-time Global Mining Payout Notification */}
-      <GlobalMiningPayoutToast />
 
       {/* Worldwide Footer */}
       <Footer

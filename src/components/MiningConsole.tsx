@@ -230,7 +230,7 @@ export const MiningConsole: React.FC<MiningConsoleProps> = ({
       setBlockHeight((b) => b + 1);
       setDifficulty((d) => parseFloat((d + (Math.random() * 0.08 - 0.03)).toFixed(2)));
       setLogs((prev) => [
-        `> ⛓️ Block #${blockHeight + 1} finalized! Reward pool distributed to 1,284,902 active miners.`,
+        `> ⛓️ Block #${blockHeight + 1} finalized! Simulated reward pool updated for educational demo.`,
         ...prev.slice(0, 15)
       ]);
     }, 4500);

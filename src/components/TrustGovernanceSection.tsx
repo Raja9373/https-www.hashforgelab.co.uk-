@@ -114,10 +114,10 @@ export const TrustGovernanceSection: React.FC<TrustGovernanceSectionProps> = ({
                 </div>
                 <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10">
                   <strong className="font-orbitron text-xs text-purple-300 block mb-1">
-                    3. Research &amp; Technical Contributors
+                    3. Editorial &amp; Verification Standards
                   </strong>
                   <p className="text-xs text-gray-300">
-                    Technical guides and calculators are authored and peer-reviewed by our engineering contributors: <strong>Dr. Marcus Vance, Ph.D.</strong> (Cryptographic Systems), <strong>Elena Rostova, M.Sc.</strong> (Protocol Auditing), and <strong>Arjun Mehta, CFA</strong> (Market Microstructure).
+                    Technical guides, formulas, and hardware benchmarks are maintained by the <strong>HashForge Lab Editorial Team</strong> and cross-checked against public NIST, IETF, and Bitcoin Core protocol specifications.
                   </p>
                 </div>
               </div>
@@ -187,7 +187,7 @@ export const TrustGovernanceSection: React.FC<TrustGovernanceSectionProps> = ({
               </p>
               <ul className="space-y-2">
                 <li>
-                  <strong>1. Educational Simulation Purpose:</strong> Hashforge Lab is an interactive educational simulation platform. Simulated hash rates, virtual rigs, XP levels, and simulated coin balances represent educational telemetry unless explicitly participating in verified promotional referral/ad-share programs subject to minimum threshold ($10) and payment verification rules.
+                  <strong>1. Educational Simulation Purpose:</strong> Hashforge Lab is an interactive educational simulation platform. Simulated hash rates, virtual rigs, XP levels, and simulated coin balances represent educational telemetry only and carry zero monetary value. No real cryptocurrency is mined, staked, or withdrawn.
                 </li>
                 <li>
                   <strong>2. Not Financial or Investment Advice:</strong> Nothing on this website—including the 1-Minute Crypto Momentum &amp; Status tracker, RSI/MACD indicators, or electricity calculators—constitutes financial, investment, legal, or trading advice. Cryptocurrency markets are highly volatile.

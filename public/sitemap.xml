@@ -3,27 +3,27 @@
   <!-- Primary Canonical Landing Page -->
   <url>
     <loc>https://www.hashforgelab.co.uk/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
 
   <!-- 7 Core Interactive Crypto Mining Profitability Calculators & Utilities -->
-  <url><loc>https://www.hashforgelab.co.uk/calculators/bitcoin-mining-profitability</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
-  <url><loc>https://www.hashforgelab.co.uk/calculators/kaspa-mining-calculator</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
-  <url><loc>https://www.hashforgelab.co.uk/calculators/litecoin-dogecoin-merge-mining</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
-  <url><loc>https://www.hashforgelab.co.uk/calculators/monero-cpu-mining-calculator</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
-  <url><loc>https://www.hashforgelab.co.uk/calculators/hashrate-converter</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.95</priority></url>
-  <url><loc>https://www.hashforgelab.co.uk/calculators/mining-electricity-cost</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
-  <url><loc>https://www.hashforgelab.co.uk/calculators/solo-mining-odds</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://www.hashforgelab.co.uk/calculators/bitcoin-mining-profitability</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://www.hashforgelab.co.uk/calculators/kaspa-mining-calculator</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://www.hashforgelab.co.uk/calculators/litecoin-dogecoin-merge-mining</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://www.hashforgelab.co.uk/calculators/monero-cpu-mining-calculator</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://www.hashforgelab.co.uk/calculators/hashrate-converter</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://www.hashforgelab.co.uk/calculators/mining-electricity-cost</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://www.hashforgelab.co.uk/calculators/solo-mining-odds</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
 
   <!-- 8 Popular ASIC, Home Miner, GPU & CPU Hardware Benchmark Pages -->
-  <url><loc>https://www.hashforgelab.co.uk/hardware/antminer-s21-pro</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
-  <url><loc>https://www.hashforgelab.co.uk/hardware/antminer-s21-xp</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
-  <url><loc>https://www.hashforgelab.co.uk/hardware/antminer-l9</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
-  <url><loc>https://www.hashforgelab.co.uk/hardware/whatsminer-m60s</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
-  <url><loc>https://www.hashforgelab.co.uk/hardware/iceriver-ks5l</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
-  <url><loc>https://www.hashforgelab.co.uk/hardware/bitaxe-gamma</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
-  <url><loc>https://www.hashforgelab.co.uk/hardware/nvidia-rtx-4090</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.90</priority></url>
-  <url><loc>https://www.hashforgelab.co.uk/hardware/amd-ryzen-9-7950x</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.90</priority></url>
+  <url><loc>https://www.hashforgelab.co.uk/hardware/antminer-s21-pro</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://www.hashforgelab.co.uk/hardware/antminer-s21-xp</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://www.hashforgelab.co.uk/hardware/antminer-l9</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://www.hashforgelab.co.uk/hardware/whatsminer-m60s</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://www.hashforgelab.co.uk/hardware/iceriver-ks5l</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://www.hashforgelab.co.uk/hardware/bitaxe-gamma</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>
+  <url><loc>https://www.hashforgelab.co.uk/hardware/nvidia-rtx-4090</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.90</priority></url>
+  <url><loc>https://www.hashforgelab.co.uk/hardware/amd-ryzen-9-7950x</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.90</priority></url>
 </urlset>

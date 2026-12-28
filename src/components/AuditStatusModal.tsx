@@ -69,20 +69,20 @@ export const AuditStatusModal: React.FC<AuditStatusModalProps> = ({
         {/* Summary Metrics Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5 text-center">
           <div className="p-3 rounded-2xl bg-white/[0.04] border border-[#00ff88]/30">
-            <span className="font-orbitron text-xl font-black text-[#00ff88] block tabular-nums">98/100</span>
-            <span className="text-[10px] font-mono text-gray-300">Internal Technical Audit</span>
+            <span className="font-orbitron text-xl font-black text-[#00ff88] block tabular-nums">16 URLs</span>
+            <span className="text-[10px] font-mono text-gray-300">Clean Canonical Sitemap</span>
           </div>
           <div className="p-3 rounded-2xl bg-white/[0.04] border border-[#00d4ff]/30">
-            <span className="font-orbitron text-xl font-black text-[#00d4ff] block tabular-nums">42 Langs</span>
-            <span className="text-[10px] font-mono text-gray-300">BCP-47 Hreflang Sync</span>
+            <span className="font-orbitron text-xl font-black text-[#00d4ff] block tabular-nums">0 ?lang=</span>
+            <span className="text-[10px] font-mono text-gray-300">Crawl Bloat Eliminated</span>
           </div>
           <div className="p-3 rounded-2xl bg-white/[0.04] border border-purple-500/30">
-            <span className="font-orbitron text-xl font-black text-purple-400 block tabular-nums">3 Sitemaps</span>
-            <span className="text-[10px] font-mono text-gray-300">Index + Child XMLs</span>
+            <span className="font-orbitron text-xl font-black text-purple-400 block tabular-nums">2 Sitemaps</span>
+            <span className="text-[10px] font-mono text-gray-300">Tools + Section XMLs</span>
           </div>
           <div className="p-3 rounded-2xl bg-white/[0.04] border border-amber-500/30">
-            <span className="font-orbitron text-xl font-black text-amber-300 block tabular-nums">5 Clusters</span>
-            <span className="text-[10px] font-mono text-gray-300">Search Intent Mapped</span>
+            <span className="font-orbitron text-xl font-black text-amber-300 block tabular-nums">GA4 Ready</span>
+            <span className="text-[10px] font-mono text-gray-300">Needs Env ID Setup</span>
           </div>
         </div>
 
@@ -133,19 +133,19 @@ export const AuditStatusModal: React.FC<AuditStatusModalProps> = ({
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#00ff88] shrink-0 mt-0.5" />
                   <span>
-                    <strong>BCP-47 Language Code Compliance:</strong> Mapped <code className="text-amber-300">?lang=ng</code> to valid ISO/BCP-47 <code className="text-[#00ff88]">en-NG</code> on <code className="text-[#00d4ff]">&lt;html lang="{bcp47Lang}"&gt;</code> and Schema.org <code className="text-[#00d4ff]">inLanguage</code>.
+                    <strong>Query-String Crawl Bloat Fixed:</strong> Removed all 41 <code className="text-amber-300">?lang=</code> hreflang tags and broken <code className="text-amber-300">SearchAction</code> template, backed the language switcher with <code className="text-[#00ff88]">localStorage</code>, and enforced HTTP <code className="text-[#00d4ff]">X-Robots-Tag: noindex, follow</code> on legacy <code className="text-[#00d4ff]">?lang=</code> requests in <code className="text-[#00d4ff]">vercel.json</code>.
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#00ff88] shrink-0 mt-0.5" />
                   <span>
-                    <strong>Spam-Policy Compliant Structured Data:</strong> Removed self-serving unverified <code className="text-red-400 line-through">aggregateRating</code> from <code className="text-purple-300">WebApplication</code> JSON-LD to strictly comply with Google Review Snippet guidelines, while adding <code className="text-purple-300">TechArticle</code>, <code className="text-purple-300">Organization</code>, <code className="text-purple-300">WebSite</code>, <code className="text-purple-300">FAQPage</code>, <code className="text-purple-300">HowTo</code>, and <code className="text-purple-300">BreadcrumbList</code>.
+                    <strong>Clean E-E-A-T &amp; Honest Structured Data:</strong> Removed fabricated ratings, synthetic payout popups, fake author personas, and keyword-stuffed meta tags. All JSON-LD matches visible DOM copy word-for-word.
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#00ff88] shrink-0 mt-0.5" />
                   <span>
-                    <strong>XML Sitemap Index Architecture:</strong> Implemented <code className="text-[#00d4ff]">/sitemap-index.xml</code> linking <code className="text-[#00d4ff]">/sitemap.xml</code> (42 language endpoints) and <code className="text-[#00d4ff]">/sitemap-guides.xml</code> (pillar guides, calculator &amp; E-E-A-T sections).
+                    <strong>XML Sitemap Index Architecture:</strong> <code className="text-[#00d4ff]">/sitemap-index.xml</code> links <code className="text-[#00d4ff]">/sitemap.xml</code> (16 clean canonical URLs) and <code className="text-[#00d4ff]">/sitemap-guides.xml</code> (6 pre-rendered section URLs), with only <code className="text-[#00d4ff]">sitemap-index.xml</code> listed in <code className="text-[#00d4ff]">robots.txt</code>.
                   </span>
                 </li>
               </ul>

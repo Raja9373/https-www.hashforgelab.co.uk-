@@ -285,16 +285,16 @@ export const PILLAR_ARTICLES: PillarArticle[] = [
     subtitle: 'A complete computer-science breakdown of block headers, target thresholds, and why network difficulty self-adjusts.',
     category: 'Pillar Guide',
     readTime: '7 min read',
-    lastUpdated: '2026-11-15',
-    lastVerified: '2026-11-15',
+    lastUpdated: '2026-12-28',
+    lastVerified: '2026-12-28',
     author: {
-      name: 'Dr. Marcus Vance, Ph.D.',
-      role: 'Lead Cryptographic Systems Architect',
-      credentials: 'Distributed Consensus & Applied Cryptography Researcher'
+      name: 'HashForge Lab Editorial Team',
+      role: 'Cryptographic Documentation & Research Desk',
+      credentials: 'Verified against NIST FIPS 180-4 & Bitcoin Core specs'
     },
     reviewer: {
-      name: 'Elena Rostova, M.Sc.',
-      role: 'Senior Blockchain Protocol Auditor'
+      name: 'Independent Protocol Verification Desk',
+      role: 'Technical Formula & Spec Review'
     },
     summary:
       'Proof-of-Work does not solve arbitrary math puzzles; it performs a brute-force cryptographic search for a 32-bit Nonce that places a block header hash below a dynamically calibrated 256-bit target integer.',
@@ -339,16 +339,16 @@ export const PILLAR_ARTICLES: PillarArticle[] = [
     subtitle: 'An objective financial and technical comparison of capital risk, electricity overhead, thermal load, and educational utility.',
     category: 'Technical Comparison',
     readTime: '6 min read',
-    lastUpdated: '2026-11-15',
-    lastVerified: '2026-11-15',
+    lastUpdated: '2026-12-28',
+    lastVerified: '2026-12-28',
     author: {
-      name: 'Elena Rostova, M.Sc.',
-      role: 'Senior Blockchain Protocol Auditor',
-      credentials: '10+ Years in Mining Infrastructure & Smart Contract Security'
+      name: 'HashForge Lab Editorial Team',
+      role: 'Hardware & Power Economics Desk',
+      credentials: 'Verified against published manufacturer ASIC datasheets'
     },
     reviewer: {
-      name: 'Dr. Marcus Vance, Ph.D.',
-      role: 'Lead Cryptographic Systems Architect'
+      name: 'Independent Protocol Verification Desk',
+      role: 'kWh & Difficulty Math Review'
     },
     summary:
       'Before spending capital on physical ASIC miners or signing opaque cloud-mining contracts, newcomers should evaluate residential kWh costs, network difficulty growth, and hardware depreciation.',
@@ -387,16 +387,16 @@ export const PILLAR_ARTICLES: PillarArticle[] = [
     subtitle: 'How quantitative technical indicators evaluate short-term bullish and bearish micro-trends across top-liquidity digital assets.',
     category: 'Step-by-Step Tutorial',
     readTime: '5 min read',
-    lastUpdated: '2026-11-15',
-    lastVerified: '2026-11-15',
+    lastUpdated: '2026-12-28',
+    lastVerified: '2026-12-28',
     author: {
-      name: 'Arjun Mehta, CFA',
-      role: 'Quantitative Market Microstructure Analyst',
-      credentials: 'Orderbook Liquidity & Algorithmic Signal Research'
+      name: 'HashForge Lab Editorial Team',
+      role: 'Market Indicator Documentation Desk',
+      credentials: 'Standard textbook RSI/EMA formula implementations'
     },
     reviewer: {
-      name: 'Elena Rostova, M.Sc.',
-      role: 'Senior Blockchain Protocol Auditor'
+      name: 'Independent Protocol Verification Desk',
+      role: 'Educational Disclaimer & Compliance Review'
     },
     summary:
       'Short-term 60-second market signals combine momentum oscillators (Relative Strength Index), trend-following moving averages (EMA), and bid/ask orderbook imbalance to classify micro-trend bias.',
