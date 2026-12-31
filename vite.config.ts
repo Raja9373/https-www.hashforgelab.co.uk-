@@ -83,7 +83,7 @@ function injectStaticSeo(
   const dirAttr = opts.isRtl ? ' dir="rtl"' : '';
 
   let html = baseHtml
-    .replace(/<html\s+lang="[^"]*">/i, `<html lang="${opts.langAttr}"${dirAttr}>`)
+    .replace(/<html\s+lang="[^"]*"[^>]*>/i, `<html lang="${opts.langAttr}"${dirAttr} prefix="og: https://ogp.me/ns#">`)
     .replace(/<title>[\s\S]*?<\/title>/i, `<title>${safeTitle}</title>`)
     .replace(
       /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i,

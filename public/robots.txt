@@ -36,5 +36,27 @@ Allow: /
 User-agent: YandexBot
 Allow: /
 
+# Social Media Link Preview Crawlers (WhatsApp, Facebook, Threads, X, Telegram, LinkedIn, Discord)
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Facebot
+Allow: /
+
+User-agent: WhatsApp
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: TelegramBot
+Allow: /
+
+User-agent: Discordbot
+Allow: /
+
 Host: https://www.hashforgelab.co.uk
 Sitemap: https://www.hashforgelab.co.uk/sitemap-index.xml

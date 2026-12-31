@@ -1,12 +1,18 @@
 {
-  "name": "Hashforge Lab - Free Crypto Mining Simulator",
-  "short_name": "Hashforge Lab",
-  "description": "World's #1 Free Crypto Mining Simulator. Mine Bitcoin, Ethereum & Solana with zero hardware load in 42 languages.",
+  "name": "HashForge Lab — Free Crypto Mining Lab & Calculators",
+  "short_name": "HashForge Lab",
+  "description": "Free 0W browser-based crypto mining lab and profitability calculators for BTC, KAS, LTC+DOGE, and XMR.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#060a14",
   "theme_color": "#00ff88",
   "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
     {
       "src": "/favicon.svg",
       "sizes": "any",
